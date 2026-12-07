@@ -223,118 +223,123 @@
       .back-link:hover {
         color: var(--acc);
       }
+      footer {
+        border-top: 1px solid var(--line);
+        margin-top: 24px;
+        padding: 24px 20px 40px;
+        color: var(--muted);
+        font-size: 0.85rem;
+        text-align: center;
+      }
+      footer a {
+        color: var(--muted);
+      }
+      footer p {
+        margin: 10px 0 0;
+      }
     </style>
   </head>
   <body>
     <header>
       <div class="header-inner">
-        <a href="/" class="logo">
+        <a href="index.html" class="logo">
           <span>🔥</span>
           <span>AshenAI</span>
         </a>
-        <a href="/" class="back-link">← Back to home</a>
+        <a href="index.html" class="back-link">← Back to home</a>
       </div>
     </header>
 
     <div class="container">
       <h1>Status</h1>
-      <p>Current status of AshenAI services.</p>
+      <p>
+        What is running today and what is not. This page is updated by hand, so
+        it never claims more than is true.
+      </p>
 
       <div class="status-banner">
-        <div class="status-dot"></div>
+        <div class="status-dot" style="background: var(--warn)"></div>
         <div class="status-text">
-          <h2>All Systems Operational</h2>
-          <p>Last checked: Just now</p>
+          <h2>Pre-release: not yet open to the public</h2>
+          <p>
+            The bot passes its automated tests but has not been connected to a
+            live Discord server yet.
+          </p>
         </div>
       </div>
 
       <h2>Services</h2>
       <div class="service-list">
         <div class="service-item">
-          <span class="service-name">Discord Bot</span>
+          <span class="service-name">Discord bot</span>
+          <div class="service-status">
+            <span class="dot dot-degraded"></span>
+            Testing — no live bot token yet
+          </div>
+        </div>
+        <div class="service-item">
+          <span class="service-name">AI gateway (Bifrost)</span>
+          <div class="service-status">
+            <span class="dot dot-degraded"></span>
+            Optional — unverified on Android/Termux
+          </div>
+        </div>
+        <div class="service-item">
+          <span class="service-name">This website</span>
           <div class="service-status">
             <span class="dot dot-operational"></span>
             Operational
           </div>
         </div>
         <div class="service-item">
-          <span class="service-name">API Gateway</span>
+          <span class="service-name">Web dashboard</span>
           <div class="service-status">
-            <span class="dot dot-operational"></span>
-            Operational
-          </div>
-        </div>
-        <div class="service-item">
-          <span class="service-name">Dashboard</span>
-          <div class="service-status">
-            <span class="dot dot-operational"></span>
-            Operational
-          </div>
-        </div>
-        <div class="service-item">
-          <span class="service-name">Authentication</span>
-          <div class="service-status">
-            <span class="dot dot-operational"></span>
-            Operational
+            <span class="dot dot-outage"></span>
+            Designed, not built
           </div>
         </div>
       </div>
 
-      <h2>Uptime (Last 90 Days)</h2>
-      <div class="uptime-bar">
-        <div class="uptime-segment"></div>
-        <div class="uptime-segment"></div>
-        <div class="uptime-segment"></div>
-        <div class="uptime-segment"></div>
-        <div class="uptime-segment"></div>
-        <div class="uptime-segment"></div>
-        <div class="uptime-segment"></div>
-        <div class="uptime-segment"></div>
-        <div class="uptime-segment"></div>
-        <div class="uptime-segment"></div>
-        <div class="uptime-segment"></div>
-        <div class="uptime-segment"></div>
-        <div class="uptime-segment"></div>
-        <div class="uptime-segment"></div>
-        <div class="uptime-segment"></div>
-        <div class="uptime-segment"></div>
-        <div class="uptime-segment"></div>
-        <div class="uptime-segment"></div>
-        <div class="uptime-segment"></div>
-        <div class="uptime-segment"></div>
-        <div class="uptime-segment"></div>
-        <div class="uptime-segment"></div>
-        <div class="uptime-segment"></div>
-        <div class="uptime-segment"></div>
-        <div class="uptime-segment"></div>
-        <div class="uptime-segment"></div>
-        <div class="uptime-segment"></div>
-        <div class="uptime-segment"></div>
-        <div class="uptime-segment"></div>
-        <div class="uptime-segment"></div>
-      </div>
-      <div class="uptime-legend">
-        <span><span class="dot dot-operational"></span> Operational</span>
-        <span><span class="dot dot-degraded"></span> Degraded</span>
-        <span><span class="dot dot-outage"></span> Outage</span>
-      </div>
+      <h2>Uptime</h2>
+      <p>
+        No uptime history yet — tracking starts when the bot opens to the
+        public. Nothing is shown here until there is real data behind it.
+      </p>
 
-      <h2>Recent Incidents</h2>
+      <h2>Incidents</h2>
       <div class="incident">
         <div class="incident-header">
-          <span class="incident-title">Scheduled Maintenance</span>
-          <span class="incident-badge badge-resolved">Resolved</span>
+          <span class="incident-title">No incidents yet</span>
         </div>
-        <div class="incident-time">Dec 1, 2026 • 2:00 AM - 2:30 AM UTC</div>
         <div class="incident-desc">
-          Database upgrade completed successfully. No downtime experienced.
+          The service has not launched, so there is nothing to report. Issues
+          found during testing are tracked in
+          <a
+            href="https://github.com/resheeruu/AshenAI/issues"
+            target="_blank"
+            rel="noopener"
+            style="color: var(--acc)"
+            >the GitHub issue tracker</a
+          >.
         </div>
       </div>
 
       <p style="margin-top: 40px; font-size: 0.9rem">
-        For real-time updates, join our
-        <a href="#" style="color: var(--acc)">Discord server</a>.
+        Questions or bug reports go to
+        <a
+          href="https://github.com/resheeruu/AshenAI/issues"
+          target="_blank"
+          rel="noopener"
+          style="color: var(--acc)"
+          >GitHub</a
+        >. A support server link will appear here once one exists.
       </p>
     </div>
+    <footer>
+      <a href="index.html">← Back to AshenAI</a> ·
+      <a href="commands.html">Commands</a> ·
+      <a href="status.html">Status</a>
+      <p>Not affiliated with Discord or any AI provider.</p>
+    </footer>
   </body>
 </html>

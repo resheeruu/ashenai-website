@@ -2,15 +2,19 @@
 <html lang="en">
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Terms of Service - AshenAI</title>
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <title>Terms of Service — AshenAI</title>
     <meta
       name="description"
-      content="AshenAI terms of service. Rules for using the bot."
+      content="The terms for using the AshenAI Discord bot and website."
     />
+    <meta name="theme-color" content="#121212" />
     <link
       rel="icon"
-      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🔥%3C/text%3E%3C/svg%3E"
+      href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Ctext y=%27.9em%27 font-size=%2790%27%3E%F0%9F%94%A5%3C/text%3E%3C/svg%3E"
     />
     <style>
       :root {
@@ -20,8 +24,13 @@
         --muted: #adb5bd;
         --line: #2b2d31;
         --acc: #e8590c;
-        --soft: #26262b;
-        --font: Inter, system-ui, "Segoe UI", Roboto, sans-serif;
+        --acc2: #c2410c;
+        --on: #121212;
+        --r: 12px;
+        --font:
+          Inter, system-ui, "Segoe UI", Roboto, "Helvetica Neue", Arial,
+          sans-serif;
+        color-scheme: dark light;
       }
       @media (prefers-color-scheme: light) {
         :root:not([data-theme="dark"]) {
@@ -30,8 +39,15 @@
           --text: #212529;
           --muted: #495057;
           --line: #e9ecef;
-          --soft: #fff1e6;
+          --acc2: #c2410c;
         }
+      }
+      :root[data-theme="light"] {
+        --bg: #fff9f4;
+        --card: #ffffff;
+        --text: #212529;
+        --muted: #495057;
+        --line: #e9ecef;
       }
       * {
         box-sizing: border-box;
@@ -41,297 +57,208 @@
         background: var(--bg);
         color: var(--text);
         font: 16px/1.6 var(--font);
-        line-height: 1.7;
-      }
-      .container {
-        max-width: 800px;
-        margin: 0 auto;
-        padding: 40px 20px;
-      }
-      h1 {
-        font-size: 2rem;
-        margin-bottom: 0.5rem;
-      }
-      h2 {
-        font-size: 1.4rem;
-        margin-top: 2rem;
-        margin-bottom: 0.5rem;
-        color: var(--acc);
-      }
-      p {
-        margin: 0 0 1rem;
-        color: var(--muted);
-      }
-      ul,
-      ol {
-        color: var(--muted);
-        padding-left: 1.5rem;
-      }
-      li {
-        margin-bottom: 0.5rem;
       }
       a {
-        color: var(--acc);
+        color: var(--acc2);
       }
-      .highlight {
-        background: var(--soft);
-        border-left: 4px solid var(--acc);
-        padding: 16px;
-        margin: 16px 0;
-        border-radius: 0 8px 8px 0;
+      @media (prefers-color-scheme: dark) {
+        a {
+          color: var(--acc);
+        }
       }
-      .last-updated {
-        color: var(--muted);
-        font-size: 0.9rem;
-        margin-bottom: 2rem;
-      }
-      header {
-        background: var(--card);
-        border-bottom: 1px solid var(--line);
-        padding: 12px 20px;
-      }
-      .header-inner {
-        max-width: 800px;
+      .wrap {
+        max-width: 720px;
         margin: 0 auto;
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
+        padding: 0 20px;
       }
-      .logo {
+      header.site {
+        position: sticky;
+        top: 0;
+        background: var(--bg);
+        border-bottom: 1px solid var(--line);
+        padding: 16px 0;
+      }
+      .brand {
+        font-weight: 700;
+        text-decoration: none;
         display: flex;
         align-items: center;
         gap: 8px;
-        font-weight: 700;
-        text-decoration: none;
-        color: var(--text);
       }
-      .back-link {
+      main {
+        padding: 40px 0;
+      }
+      h1 {
+        font-size: 2rem;
+        margin-bottom: 0.2em;
+      }
+      .updated {
         color: var(--muted);
-        text-decoration: none;
         font-size: 0.9rem;
+        margin-bottom: 2em;
       }
-      .back-link:hover {
-        color: var(--acc);
+      h2 {
+        margin-top: 1.8em;
+        font-size: 1.25rem;
+      }
+      .card {
+        background: var(--card);
+        border: 1px solid var(--line);
+        border-radius: var(--r);
+        padding: 20px;
+        margin: 1.5em 0;
+      }
+      ul {
+        padding-left: 1.2em;
+      }
+      li {
+        margin-bottom: 0.4em;
+      }
+      footer {
+        border-top: 1px solid var(--line);
+        margin-top: 40px;
+        padding: 24px 0;
+        color: var(--muted);
+        font-size: 0.85rem;
+      }
+      .note {
+        font-size: 0.85rem;
+        color: var(--muted);
+        border-left: 3px solid var(--acc2);
+        padding-left: 12px;
+        margin: 1.5em 0;
       }
     </style>
   </head>
   <body>
-    <header>
-      <div class="header-inner">
-        <a href="/" class="logo">
-          <span>🔥</span>
-          <span>AshenAI</span>
-        </a>
-        <a href="/" class="back-link">← Back to home</a>
-      </div>
+    <header class="site">
+      <div class="wrap"><a class="brand" href="index.html">🔥 AshenAI</a></div>
     </header>
-
-    <div class="container">
+    <main class="wrap">
       <h1>Terms of Service</h1>
-      <p class="last-updated">Last updated: December 2026</p>
+      <p class="updated">
+        Last updated: December 2026. By adding AshenAI to a server or using it
+        in any way, you agree to these terms.
+      </p>
 
-      <div class="highlight">
-        <strong>TL;DR:</strong> Be kind, don't break things, and remember that
-        you're responsible for your own API keys and spending. AshenAI is free;
-        your AI provider charges you directly.
+      <p class="note">
+        This is a plain-language starting point, not legal advice. Have it
+        reviewed by a professional before a public launch, especially if your
+        audience may include children or you plan to monetize the bot.
+      </p>
+
+      <h2>What AshenAI is</h2>
+      <p>
+        AshenAI is a free Discord bot that lets each user chat with an AI model
+        of their choice using their own API key. AshenAI does not provide AI
+        access itself — you bring your own key and your own provider account,
+        and you are billed by that provider directly, not by us.
+      </p>
+
+      <h2>Your responsibilities</h2>
+      <div class="card">
+        <ul>
+          <li>
+            You're responsible for your own API keys, including their cost,
+            security and compliance with your provider's own terms.
+          </li>
+          <li>
+            You must follow
+            <a href="https://discord.com/terms" target="_blank" rel="noopener"
+              >Discord's Terms of Service</a
+            >
+            and Community Guidelines at all times.
+          </li>
+          <li>
+            You won't use AshenAI to generate or distribute illegal content, to
+            harass or abuse other people, to violate another party's
+            intellectual property, or to try to break, abuse, or overload the
+            bot or its host.
+          </li>
+          <li>
+            You won't attempt to extract, intercept, or expose another user's
+            stored API key.
+          </li>
+          <li>
+            Server admins are responsible for how they configure the bot on
+            their own server, including who it answers and which optional
+            features are enabled.
+          </li>
+        </ul>
       </div>
 
-      <h2>1. Acceptance of Terms</h2>
+      <h2>No warranty</h2>
       <p>
-        By using AshenAI ("the bot"), you agree to these Terms of Service. If
-        you do not agree, do not use the bot.
+        AshenAI is provided "as is," free of charge, with no guarantee of
+        uptime, accuracy, or fitness for any particular purpose. AI-generated
+        responses can be wrong, outdated, or inappropriate — don't rely on them
+        for anything where being wrong has real consequences (medical, legal,
+        financial or safety decisions) without independently checking.
       </p>
 
-      <h2>2. Description of Service</h2>
+      <h2>Limitation of liability</h2>
       <p>
-        AshenAI is a free Discord bot that allows users to chat with AI models
-        using their own API keys. The bot provides:
-      </p>
-      <ul>
-        <li>Chat functionality with multiple AI providers</li>
-        <li>Model comparison and switching</li>
-        <li>Character creation and management</li>
-        <li>Usage insights and analytics</li>
-        <li>Privacy controls and data management</li>
-      </ul>
-
-      <h2>3. Your Responsibilities</h2>
-
-      <h3>3.1 API Keys</h3>
-      <ul>
-        <li>
-          You are responsible for obtaining and maintaining your own API keys
-        </li>
-        <li>
-          You are responsible for all charges incurred through your API keys
-        </li>
-        <li>Never share your API key in public channels</li>
-        <li>Use <code>/setup</code> to enter keys privately</li>
-        <li>Revoke compromised keys immediately at your provider</li>
-      </ul>
-
-      <h3>3.2 Spending</h3>
-      <ul>
-        <li>
-          You are responsible for monitoring your spending at your AI provider
-        </li>
-        <li>Set spending limits at your provider where available</li>
-        <li>Use <code>/usage</code> to check your daily limits</li>
-        <li>Default daily caps: 50 requests, 100K tokens per user</li>
-      </ul>
-
-      <h3>3.3 Account Security</h3>
-      <ul>
-        <li>Keep your Discord account secure</li>
-        <li>Do not share your Discord account with others</li>
-        <li>Report unauthorized access immediately</li>
-      </ul>
-
-      <h2>4. Prohibited Uses</h2>
-      <p>You may NOT use AshenAI to:</p>
-      <ol>
-        <li>
-          <strong>Generate illegal content</strong> - Content that violates any
-          applicable law
-        </li>
-        <li>
-          <strong>Harass others</strong> - Bullying, threats, or targeted
-          harassment
-        </li>
-        <li>
-          <strong>Spread malware</strong> - Viruses, trojans, or any malicious
-          code
-        </li>
-        <li>
-          <strong>Impersonate</strong> - Impersonate real people or
-          organizations
-        </li>
-        <li><strong>Spam</strong> - Unsolicited messages or excessive usage</li>
-        <li>
-          <strong>Circumvent limits</strong> - Create multiple accounts to
-          bypass daily caps
-        </li>
-        <li>
-          <strong>Violate Discord's Terms</strong> - Any violation of Discord's
-          Terms of Service
-        </li>
-        <li>
-          <strong>Reverse engineer</strong> - Attempt to decompile or reverse
-          engineer the bot
-        </li>
-        <li>
-          <strong>Exploit vulnerabilities</strong> - Report security issues
-          instead
-        </li>
-        <li>
-          <strong>NSFW content</strong> - Not safe for work content in public
-          channels
-        </li>
-      </ol>
-
-      <h2>5. Content</h2>
-
-      <h3>5.1 Your Content</h3>
-      <p>
-        You retain ownership of your conversations and characters. However, by
-        using the bot, you grant us a limited license to store and process your
-        content to provide the service.
+        To the fullest extent the law allows, the people who build and run
+        AshenAI are not liable for any damages or losses arising from your use
+        of the bot or this website — including costs billed by your own AI
+        provider, lost data, or content generated by an AI model.
       </p>
 
-      <h3>5.2 AI-Generated Content</h3>
+      <h2>Daily limits</h2>
       <p>
-        AI-generated content may not be accurate. You are responsible for
-        verifying any information provided by AI models.
+        AshenAI applies daily request and token caps per user to protect against
+        runaway usage and surprise provider bills. These limits may change
+        without notice.
       </p>
 
-      <h3>5.3 Characters</h3>
-      <ul>
-        <li>You are responsible for your characters' content</li>
-        <li>Shared characters must comply with these terms</li>
-        <li>
-          We reserve the right to remove characters that violate these terms
-        </li>
-      </ul>
-
-      <h2>6. Privacy</h2>
+      <h2>Third-party providers</h2>
       <p>
-        Your privacy is important to us. Please review our
-        <a href="privacy.html">Privacy Policy</a> to understand how we handle
-        your data.
+        Your use of any AI provider (OpenAI, Anthropic, Google, Groq and others)
+        through AshenAI is also governed by that provider's own terms of service
+        and privacy policy. We don't control, and aren't responsible for, how a
+        provider handles requests made with your key.
       </p>
 
-      <h2>7. Disclaimers</h2>
-
-      <h3>7.1 "As Is" Service</h3>
+      <h2>Changes and termination</h2>
       <p>
-        AshenAI is provided "as is" without warranties of any kind. We do not
-        guarantee:
-      </p>
-      <ul>
-        <li>Uninterrupted or error-free service</li>
-        <li>Accuracy of AI-generated content</li>
-        <li>Compatibility with all Discord features</li>
-        <li>Availability of specific AI models</li>
-      </ul>
-
-      <h3>7.2 Third-Party Services</h3>
-      <p>We are not responsible for:</p>
-      <ul>
-        <li>AI provider outages or changes</li>
-        <li>Changes to AI model availability</li>
-        <li>Provider pricing or terms</li>
-        <li>Discord platform changes</li>
-      </ul>
-
-      <h2>8. Limitation of Liability</h2>
-      <p>
-        To the maximum extent permitted by law, AshenAI shall not be liable for:
-      </p>
-      <ul>
-        <li>Indirect, incidental, or consequential damages</li>
-        <li>Loss of data or API keys</li>
-        <li>Unauthorized charges from AI providers</li>
-        <li>Service interruptions</li>
-        <li>Actions of third-party services</li>
-      </ul>
-
-      <h2>9. Termination</h2>
-      <p>We may terminate or suspend your access to AshenAI at any time for:</p>
-      <ul>
-        <li>Violation of these terms</li>
-        <li>Abuse of the service</li>
-        <li>Harmful behavior toward other users</li>
-        <li>Technical or security reasons</li>
-      </ul>
-      <p>
-        You may stop using the bot at any time by kicking it from your server or
-        deleting your data with <code>/deletedata</code>.
+        We may update these terms, change or discontinue features, or stop
+        running the bot at any time. We may suspend or block a user or server
+        that breaks these terms, Discord's rules, or the law. Continued use
+        after a change means you accept the updated terms.
       </p>
 
-      <h2>10. Changes to Terms</h2>
+      <h2>Open source</h2>
       <p>
-        We may update these terms from time to time. Continued use of the bot
-        after changes constitutes acceptance of the new terms.
+        AshenAI's source code is published on
+        <a
+          href="https://github.com/resheeruu/AshenAI"
+          target="_blank"
+          rel="noopener"
+          >GitHub</a
+        >. If you run your own instance of the bot, these terms describe the
+        hosted instance; you're responsible for publishing your own terms and
+        privacy notice for your instance.
       </p>
 
-      <h2>11. Governing Law</h2>
+      <h2>Contact</h2>
       <p>
-        These terms shall be governed by and construed in accordance with
-        applicable laws, without regard to conflict of law principles.
+        Open an issue on the
+        <a
+          href="https://github.com/resheeruu/AshenAI"
+          target="_blank"
+          rel="noopener"
+          >GitHub repository</a
+        >. A support-server link will be added here once one exists.
       </p>
-
-      <h2>12. Contact</h2>
-      <p>For questions about these terms:</p>
-      <ul>
-        <li>Join our <a href="#">Discord server</a></li>
-        <li>Open an issue on <a href="#">GitHub</a></li>
-        <li>Email: legal@ashenai.example.com</li>
-      </ul>
-
-      <div class="highlight">
-        <strong>Remember:</strong> AshenAI is free. Your AI provider charges you
-        directly. Always monitor your spending and set limits at your provider.
+    </main>
+    <footer>
+      <div class="wrap">
+        <a href="index.html">← Back to AshenAI</a> ·
+        <a href="privacy.html">Privacy</a>
+        <p style="margin: 12px 0 0">
+          Not affiliated with Discord or any AI provider.
+        </p>
       </div>
-    </div>
+    </footer>
   </body>
 </html>
