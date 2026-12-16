@@ -1,4 +1,4 @@
-/* Dashboard API endpoint is configured after the secure Wispbyte HTTPS route is deployed. */
+/* Same-origin Pages Functions proxy keeps the Discord session cookie first-party. */
 window.ASHENAI_CONFIG = Object.freeze({
-  apiBase: ""
+  apiBase: window.location.origin
 });
