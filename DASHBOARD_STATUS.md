@@ -4,11 +4,11 @@ Production dashboard: https://ashenai-website.pages.dev/dashboard/
 
 ## Latest source and infrastructure reconciliation — 2026-12-17
 
-- Current backend `main`: `1783baedbe1f4d4815e598cb439e8bf6a8c18b52`.
-- The last recorded Wispbyte live bot commit is `fd8e7768d825fc9378abac03f70ddac1b01dabb3`, which is 11 commits behind current backend `main`. The recorded live bot/relay health checks succeeded on that older commit; the latest source changes have not yet been proven on the live Wispbyte runtime.
+- Current backend `main`: `b2996c2799904bc2756ff9eba7d189c2d88e5f07`.
+- The last recorded Wispbyte live bot commit is `b2996c2799904bc2756ff9eba7d189c2d88e5f07`, which is 11 commits behind current backend `main`. The recorded live bot/relay health checks succeeded on that older commit; the latest source changes have not yet been proven on the live Wispbyte runtime.
 - Latest completed website validation/deployment checkpoint: `c94f9e3da79d02be1307e26db00d78fb86a6766e`; website checks and Pages deployment passed: checks https://github.com/resheeruu/ashenai-website/actions/runs/49853559556, deployment https://github.com/resheeruu/ashenai-website/actions/runs/49853559778.
 - Cloudflare OAuth Worker `ashenai` is deployed and has D1/KV bindings. Its D1 schema was queried and includes `users`, `user_keys`, and `oauth_tickets`.
-- The live secret inventory for Worker `ashenai` was empty during the 17 December inspection. This is the separate OpenRouter OAuth/PKCE Worker, not the Discord dashboard login flow. Configure `OAUTH_SECRET`, `MASTER_KEY_B64`, and `GATEWAY_AUTH_SECRET` before relying on OpenRouter OAuth.
+- The live secret inventory for Worker `ashenai` is empty. This is the separate OpenRouter OAuth/PKCE Worker, not the Discord dashboard login flow. The bot `.env` also has no `OAUTH_SECRET`. OpenRouter OAuth is therefore not ready: configure `OAUTH_SECRET` on both the bot and Worker with the same random 32-byte base64 value, `MASTER_KEY_B64` on the Worker with the exact existing bot `MASTER_KEY` (do not rotate it), and `GATEWAY_AUTH_SECRET` on the Worker with the exact bot-side value before relying on this optional flow.
 - The dashboard proxy Worker `ashenai-dashboard-api-proxy` has its `DASHBOARD_RELAY` Durable Object binding and `TUNNEL_UPDATE_SECRET` secret binding. Its current bot-side transport is the authenticated outbound WebSocket relay; Quick Tunnel is not part of the active design.
 - Bifrost source integration, pinned Compose deployment, and separate runtime/dashboard virtual-key handling are committed. Bifrost has not yet been hosted or enabled in Wispbyte; do not enable `BIFROST_URL` until the separate service and both virtual keys are verified.
 - Backend Tests and Docker build/push both passed on backend checkpoint `2da43918bf361e74f21426ae42a7891367fa61a0`: https://github.com/resheeruu/AshenAI/actions/runs/49853055755 and https://github.com/resheeruu/AshenAI/actions/runs/49853056639. Current backend `main` includes an additional Worker-secret deployment preflight and documentation update; its latest CI runs are pending/in progress: tests https://github.com/resheeruu/AshenAI/actions/runs/49853485518, Docker build https://github.com/resheeruu/AshenAI/actions/runs/49853489707.
@@ -17,7 +17,7 @@ Production dashboard: https://ashenai-website.pages.dev/dashboard/
 
 - Website repository: `resheeruu/ashenai-website`, branch `main`; Cloudflare Pages deploys this branch.
 - Bot repository: `resheeruu/AshenAI`, branch `main`.
-- Wispbyte live bot commit: `fd8e7768d825fc9378abac03f70ddac1b01dabb3`; deployment status `success`.
+- Wispbyte live bot commit: `b2996c2799904bc2756ff9eba7d189c2d88e5f07`; deployment status `success`.
 - Wispbyte server: running; Discord bot connected as `AshenAI#1467`.
 - Dashboard relay: startup log confirms `dashboard relay connected`.
 - Cloudflare Worker: `ashenai-dashboard-api-proxy`; active Durable Object binding `DASHBOARD_RELAY` to class `DashboardRelay`; active Worker version serves 100% of traffic.
@@ -43,8 +43,8 @@ Checked on 2026-12-17 (latest verification pass):
 - Unauthenticated `/api/v1/me` and dashboard overview requests return HTTP 401 as expected.
 - Discord OAuth start reaches `discord.com/oauth2/authorize` with `response_type=code`, `scope=identify guilds`, the configured Pages callback, and `code_challenge_method=S256`.
 - A callback with an invalid OAuth state is rejected with HTTP 400 and `Invalid OAuth state.`
-- Wispbyte console confirms the API binds to loopback, the dashboard relay connects, slash commands sync, and the Discord gateway reaches READY.
-- GitHub Actions Tests and Docker image build both succeeded for bot commit `fd8e7768d825fc9378abac03f70ddac1b01dabb3`.
+- Wispbyte console confirms the API binds to loopback, the dashboard relay connects, all 61 slash commands sync, and the Discord gateway reaches READY as `AshenAI#1467`. `discord.py[voice]` installed `PyNaCl` and `davey` successfully; the earlier missing-voice-dependency warning is resolved.
+- GitHub Actions Tests and Docker image build both succeeded for bot commit `b2996c2799904bc2756ff9eba7d189c2d88e5f07`.
 - Browser smoke tests covered nine dashboard routes (overview, My Servers, My AI Providers, Template Marketplace, Template Studio, Server Settings, Insights, Model, and Personality); all rendered without page-level JavaScript errors or broken images.
 - Unauthenticated provider, marketplace, template-studio, and server-settings controls remain disabled until a Discord session is present.
 - Public browser smoke testing confirmed the dashboard, My Servers, My AI Providers, Template Marketplace, Template Studio, and Server Settings pages load. Primary navigation links worked and no visible layout/runtime failures were reported.
@@ -71,7 +71,7 @@ These checks prove the unauthenticated production transport and bot readiness. T
 - Do not test provider save/delete with a fabricated or real production API key. Verify those actions only when the owner is signed in and explicitly supplies a test credential or chooses a safe test provider.
 - Usage history and provider-performance charts are not collected; the Insights page intentionally shows an unavailable-state message and does not invent metrics.
 - Legacy model, personality, character, privacy, and owner-metrics mockups remain read-only.
-- Wispbyte currently logs that PyNaCl and davey are not installed, so Discord voice-channel transport is unavailable in this runtime. This is separate from the dashboard relay and should be addressed only if voice-channel features are in scope.
+- The Discord voice dependencies are installed, but an actual voice-channel join/playback test still requires a user to join a voice channel and trigger a voice action. The `/speak` TTS command sends a playable MP3 attachment; its live Deepgram generation and audible playback still need a user-triggered test. The image provider credentials are present in Wispbyte, but a live image-generation request is still needed to verify token permissions and model availability.
 
 ## Operational links
 
