@@ -100,6 +100,44 @@
       }
     }));
 
+    if (
+      location.pathname.endsWith("/dashboard/model.html") ||
+      location.pathname.endsWith("/dashboard/personality.html")
+    ) {
+      try {
+        const payload = await api("/api/v1/dashboard/settings");
+        const settings = payload.settings || {};
+        if (location.pathname.endsWith("/dashboard/model.html")) {
+          const providerBadge = document.querySelector(".provider-badge span:last-child");
+          if (providerBadge) {
+            providerBadge.textContent = settings.provider && settings.model
+              ? settings.provider + "/" + settings.model
+              : "No model configured";
+          }
+          const radios = document.querySelectorAll('input[name="model"]');
+          radios.forEach((radio) => {
+            const labelText = radio.closest("label")?.textContent || "";
+            if (settings.model && labelText.includes(settings.model)) radio.checked = true;
+            else if (settings.model) radio.checked = false;
+          });
+          const sample = document.querySelector(".header-right .badge-warn");
+          if (sample) sample.textContent = "Live settings";
+        } else {
+          const preset = String(settings.personality || "friendly").toLowerCase();
+          document.querySelectorAll('input[name="preset"]').forEach((radio) => {
+            const labelText = radio.closest("label")?.textContent || "";
+            radio.checked = labelText.toLowerCase().includes(preset);
+          });
+          const prompt = document.querySelector("textarea");
+          if (prompt && settings.customPrompt) prompt.value = settings.customPrompt;
+          const sample = document.querySelector(".header-right .badge-warn");
+          if (sample) sample.textContent = "Live settings";
+        }
+      } catch (error) {
+        status.textContent += " Saved settings could not be loaded.";
+      }
+    }
+
     if (location.pathname.endsWith("/dashboard/keys.html")) {
       try {
         const payload = await api("/api/v1/dashboard/keys");
