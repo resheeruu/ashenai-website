@@ -4,14 +4,14 @@ Production dashboard: https://ashenai-website.pages.dev/dashboard/
 
 ## Latest source and infrastructure reconciliation — 2026-12-17
 
-- Current backend `main`: `2da43918bf361e74f21426ae42a7891367fa61a0`.
+- Current backend `main`: `1783baedbe1f4d4815e598cb439e8bf6a8c18b52`.
 - The last recorded Wispbyte live bot commit is `fd8e7768d825fc9378abac03f70ddac1b01dabb3`, which is 11 commits behind current backend `main`. The recorded live bot/relay health checks succeeded on that older commit; the latest source changes have not yet been proven on the live Wispbyte runtime.
-- Latest website `main`: `269ea77189817158237aa8aa20ca425f24e0babb`; website checks and Pages deployment passed.
+- Latest website `main`: `376577c5031990127f3664f4b72f1e5819a3197b`; website checks and Pages deployment passed: checks https://github.com/resheeruu/ashenai-website/actions/runs/49853267561, deployment https://github.com/resheeruu/ashenai-website/actions/runs/49853267655.
 - Cloudflare OAuth Worker `ashenai` is deployed and has D1/KV bindings. Its D1 schema was queried and includes `users`, `user_keys`, and `oauth_tickets`.
 - The live secret inventory for Worker `ashenai` was empty during the 17 December inspection. This is the separate OpenRouter OAuth/PKCE Worker, not the Discord dashboard login flow. Configure `OAUTH_SECRET`, `MASTER_KEY_B64`, and `GATEWAY_AUTH_SECRET` before relying on OpenRouter OAuth.
 - The dashboard proxy Worker `ashenai-dashboard-api-proxy` has its `DASHBOARD_RELAY` Durable Object binding and `TUNNEL_UPDATE_SECRET` secret binding. Its current bot-side transport is the authenticated outbound WebSocket relay; Quick Tunnel is not part of the active design.
 - Bifrost source integration, pinned Compose deployment, and separate runtime/dashboard virtual-key handling are committed. Bifrost has not yet been hosted or enabled in Wispbyte; do not enable `BIFROST_URL` until the separate service and both virtual keys are verified.
-- Backend Tests passed on the current backend `main` commit (`2da43918bf361e74f21426ae42a7891367fa61a0`): https://github.com/resheeruu/AshenAI/actions/runs/49853055755. The Docker build/push workflow also passed on that exact commit: https://github.com/resheeruu/AshenAI/actions/runs/49853056639.
+- Backend Tests and Docker build/push both passed on backend checkpoint `2da43918bf361e74f21426ae42a7891367fa61a0`: https://github.com/resheeruu/AshenAI/actions/runs/49853055755 and https://github.com/resheeruu/AshenAI/actions/runs/49853056639. Current backend `main` includes an additional Worker-secret deployment preflight and documentation update; its latest CI runs are pending/in progress: tests https://github.com/resheeruu/AshenAI/actions/runs/49853485518, Docker build https://github.com/resheeruu/AshenAI/actions/runs/49853489707.
 
 ## Production checkpoint
 
