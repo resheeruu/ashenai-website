@@ -30,8 +30,13 @@ See [DEPLOYMENT.md](DEPLOYMENT.md) for provider-specific details and [DASHBOARD_
 - `index.html`, `commands.html`, `status.html`, `privacy.html`, `terms.html`: public pages.
 - `dashboard/`: authenticated dashboard pages and read-only preview pages.
 - `guides/`: provider setup guides.
-- `brand/`, `images/`: site artwork and screenshots.
+- `brand/`, `images/`: site artwork and screenshots. See [ASSET_GUIDE.md](ASSET_GUIDE.md) for the visual catalog and usage rules.
+- `dashboard/shared-shell.js` and `dashboard/css/dashboard.css`: shared navigation and visual system connecting the signed-in dashboard to the public site.
 - `scripts/check_site.py`: dependency-free local-link and asset validation.
+
+## Unified website and dashboard
+
+The public site and authenticated dashboard are one AshenAI web experience on the same origin. The dashboard shares the landing page's ember palette, logo, typography and global navigation; public pages link into the dashboard, and dashboard pages link back to the public site. Dashboard pages retain workspace navigation for account and server tasks.
 
 ## Dashboard security boundary
 
