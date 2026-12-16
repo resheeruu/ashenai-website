@@ -51,3 +51,8 @@ unwired controls must remain clearly marked as preview content.
 - Mutating calls require the CSRF token returned by `/api/v1/me`.
 - The Pages proxy allows GET, POST, PUT, DELETE and OPTIONS. Provider credentials are never part of the template schema.
 - Current release is a private-template foundation. Public publishing, external import adapters, AI assistance, server discovery and deployment reconciliation are not yet enabled.
+
+- My Servers now uses GET /api/v1/servers. OAuth requests identify + guilds, stores the access token encrypted at rest, and fetches the current guild list from Discord on demand. Results are filtered to Manage Server/Administrator and bot-installed guilds.
+- My AI Providers uses POST /api/v1/dashboard/keys to test and encrypt a personal key, and DELETE /api/v1/dashboard/keys/{provider} to revoke it. Keys are never returned to the browser.
+- Dashboard provider tests use a separate dashboard runtime. In Bifrost mode they require DASHBOARD_BIFROST_VIRTUAL_KEY; they do not reuse BIFROST_VIRTUAL_KEY or any global Discord provider key.
+- Template creation and editing use the strict native schema and private-only CRUD endpoints. Publishing and external import are not enabled yet.
