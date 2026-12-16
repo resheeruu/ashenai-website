@@ -74,7 +74,15 @@
   status.textContent = "Checking Discord session…";
   api("/api/v1/me").then(async (identity) => {
     csrfToken = identity.csrfToken || "";
-    // Authenticated users must retain working form controls; only anonymous previews are read-only.
+    // Only pages backed by authenticated write endpoints may expose interactive controls.
+    // Legacy model/personality/insights/admin mockups remain read-only until their APIs exist.
+    const writablePages = new Set([
+      "/dashboard/providers.html",
+      "/dashboard/server-settings.html",
+      "/dashboard/templates.html",
+      "/dashboard/template-studio.html"
+    ]);
+    if (!writablePages.has(location.pathname)) lockPreviewControls();
     const user = identity.user || {};
     heading.textContent = "Connected Discord account";
     status.textContent = user.globalName || user.username || user.id || "Discord account connected";
