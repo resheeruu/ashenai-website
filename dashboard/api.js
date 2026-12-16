@@ -1,0 +1,172 @@
+/* AshenAI dashboard API client. No credentials or API keys are stored in browser storage. */
+(() => {
+  "use strict";
+
+  const config = window.ASHENAI_CONFIG || {};
+  const apiBase = String(config.apiBase || "").replace(/\/+$/, "");
+  const main = document.querySelector(".main");
+  if (!main) return;
+
+  let csrfToken = "";
+  const panel = document.createElement("section");
+  panel.className = "card";
+  panel.setAttribute("aria-live", "polite");
+  panel.style.marginBottom = "18px";
+  const heading = document.createElement("h2");
+  heading.className = "card-title";
+  heading.textContent = "Discord account";
+  const status = document.createElement("p");
+  status.style.color = "var(--muted)";
+  status.style.margin = "8px 0";
+  const actions = document.createElement("div");
+  actions.style.display = "flex";
+  actions.style.gap = "10px";
+  actions.style.flexWrap = "wrap";
+  panel.append(heading, status, actions);
+  main.insertBefore(panel, main.firstChild);
+
+  const button = (label, onClick) => {
+    const el = document.createElement("button");
+    el.type = "button";
+    el.className = "btn btn-secondary";
+    el.textContent = label;
+    el.addEventListener("click", onClick);
+    return el;
+  };
+
+  const api = async (path, options = {}) => {
+    if (!apiBase) throw new Error("API endpoint is not configured");
+    const response = await fetch(apiBase + path, {
+      ...options,
+      credentials: "include",
+      cache: "no-store",
+      headers: {
+        ...(options.headers || {}),
+        ...(options.body ? { "Content-Type": "application/json" } : {})
+      }
+    });
+    if (!response.ok) {
+      const message = await response.text();
+      const error = new Error(message || "Dashboard API request failed");
+      error.status = response.status;
+      throw error;
+    }
+    return response.status === 204 ? null : response.json();
+  };
+
+  window.AshenAI = Object.freeze({ api, getApiBase: () => apiBase });
+
+  if (!apiBase) {
+    status.textContent = "Live account connection is not configured yet. This page is still showing preview content; sign-in and changes are disabled.";
+    return;
+  }
+
+  status.textContent = "Checking Discord session…";
+  api("/api/v1/me").then(async (identity) => {
+    csrfToken = identity.csrfToken || "";
+    const user = identity.user || {};
+    heading.textContent = "Connected Discord account";
+    status.textContent = user.globalName || user.username || user.id || "Discord account connected";
+    if (user.avatarUrl) {
+      const avatar = document.createElement("img");
+      avatar.src = user.avatarUrl;
+      avatar.alt = "";
+      avatar.width = 36;
+      avatar.height = 36;
+      avatar.style.borderRadius = "50%";
+      avatar.style.verticalAlign = "middle";
+      actions.append(avatar);
+    }
+    actions.append(button("Sign out", async () => {
+      try {
+        await api("/api/v1/logout", {
+          method: "POST",
+          headers: { "X-CSRF-Token": csrfToken }
+        });
+        window.location.reload();
+      } catch (error) {
+        status.textContent = "Could not sign out. Please try again.";
+      }
+    }));
+
+    if (location.pathname.endsWith("/dashboard/") || location.pathname.endsWith("/dashboard/index.html")) {
+      try {
+        const overview = await api("/api/v1/dashboard/overview");
+        const usage = overview.usage || {};
+        const cards = document.querySelectorAll(".stats-grid .stat-card");
+        if (cards[0]) {
+          const value = cards[0].querySelector(".stat-value");
+          const sub = cards[0].querySelector(".stat-sub");
+          if (value) value.textContent = Number(usage.todayRequests || 0).toLocaleString();
+          if (sub) sub.textContent = "of " + Number(usage.dailyRequestLimit || 0).toLocaleString() + " daily limit";
+          const fill = cards[0].querySelector(".progress-fill");
+          if (fill) fill.style.width = Math.min(100, Number(usage.dailyRequestLimit) > 0 ? Number(usage.todayRequests || 0) / Number(usage.dailyRequestLimit) * 100 : 0) + "%";
+        }
+        if (cards[1]) {
+          const value = cards[1].querySelector(".stat-value");
+          const sub = cards[1].querySelector(".stat-sub");
+          if (value) value.textContent = Number(usage.todayTokens || 0).toLocaleString();
+          if (sub) sub.textContent = "of " + Number(usage.dailyTokenLimit || 0).toLocaleString() + " daily limit";
+          const fill = cards[1].querySelector(".progress-fill");
+          if (fill) fill.style.width = Math.min(100, Number(usage.dailyTokenLimit) > 0 ? Number(usage.todayTokens || 0) / Number(usage.dailyTokenLimit) * 100 : 0) + "%";
+        }
+        if (cards[2]) {
+          const value = cards[2].querySelector(".stat-value");
+          const sub = cards[2].querySelector(".stat-sub");
+          if (value) value.textContent = usage.sevenDaySuccessRate == null ? "—" : Number(usage.sevenDaySuccessRate).toFixed(1) + "%";
+          if (sub) sub.textContent = Number(usage.sevenDayRequests || 0).toLocaleString() + " requests in 7 days";
+        }
+        if (cards[3]) {
+          const value = cards[3].querySelector(".stat-value");
+          const sub = cards[3].querySelector(".stat-sub");
+          if (value) value.textContent = "—";
+          if (sub) sub.textContent = "Not tracked by API yet";
+        }
+        const tbody = document.querySelector(".table tbody");
+        if (tbody) {
+          tbody.replaceChildren();
+          const keys = Array.isArray(overview.keys) ? overview.keys : [];
+          if (!keys.length) {
+            const row = document.createElement("tr");
+            const cell = document.createElement("td");
+            cell.colSpan = 4;
+            cell.textContent = "No saved provider keys";
+            row.append(cell);
+            tbody.append(row);
+          } else {
+            for (const key of keys) {
+              const row = document.createElement("tr");
+              const values = [
+                key.provider,
+                key.createdAt ? new Date(key.createdAt * 1000).toLocaleDateString() : "—",
+                key.lastUsed ? new Date(key.lastUsed * 1000).toLocaleString() : "Never",
+                key.status === "error" ? "Needs attention" : "Saved"
+              ];
+              for (const value of values) {
+                const cell = document.createElement("td");
+                cell.textContent = String(value);
+                row.append(cell);
+              }
+              tbody.append(row);
+            }
+          }
+        }
+        const sample = document.querySelector(".header-right .badge-warn");
+        if (sample) sample.textContent = "Live account data";
+      } catch (error) {
+        status.textContent += " Account connected, but live usage data is unavailable.";
+      }
+    }
+  }).catch((error) => {
+    if (error.status === 401) {
+      status.textContent = "Sign in with Discord to load your account. Preview content remains read-only.";
+      const login = document.createElement("a");
+      login.className = "btn";
+      login.href = apiBase + "/auth/discord";
+      login.textContent = "Continue with Discord";
+      actions.append(login);
+    } else {
+      status.textContent = "The dashboard API could not be reached. Preview content is read-only.";
+    }
+  });
+})();
