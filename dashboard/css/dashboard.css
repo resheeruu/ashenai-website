@@ -607,3 +607,8 @@ h3 {
 @media (prefers-reduced-motion: reduce) {
   .site-nav-links a, .site-nav-cta, .btn { transition: none; }
 }
+
+@media (max-width: 768px) {
+  .dashboard .sidebar { height: auto; }
+  .dashboard .header { top: calc(var(--site-nav-height) + 64px); }
+}
