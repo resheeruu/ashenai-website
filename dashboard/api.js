@@ -74,7 +74,7 @@
   status.textContent = "Checking Discord session…";
   api("/api/v1/me").then(async (identity) => {
     csrfToken = identity.csrfToken || "";
-    lockPreviewControls();
+    // Authenticated users must retain working form controls; only anonymous previews are read-only.
     const user = identity.user || {};
     heading.textContent = "Connected Discord account";
     status.textContent = user.globalName || user.username || user.id || "Discord account connected";
