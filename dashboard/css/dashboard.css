@@ -438,3 +438,60 @@ h3 {
   flex: none;
   background: var(--ok);
 }
+
+
+/* Mobile dashboard navigation: keep every section reachable on phones. */
+@media (max-width: 768px) {
+  .dashboard { display: block; }
+  .sidebar {
+    display: block;
+    position: sticky;
+    top: 0;
+    width: 100%;
+    height: auto;
+    max-height: none;
+    overflow: visible;
+    padding: 8px 0 0;
+    z-index: 30;
+    border-right: 0;
+    border-bottom: 1px solid var(--line);
+  }
+  .sidebar-logo {
+    padding: 0 14px 8px;
+    margin: 0 0 6px;
+    font-size: 1rem;
+  }
+  .sidebar nav {
+    display: flex;
+    gap: 4px;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    padding: 0 8px 8px;
+    scrollbar-width: thin;
+  }
+  .nav-section { display: contents; margin: 0; }
+  .nav-section-title { display: none; }
+  .nav-item {
+    flex: 0 0 auto;
+    min-height: 38px;
+    padding: 7px 11px;
+    border-left: 0;
+    border-bottom: 2px solid transparent;
+    border-radius: 7px;
+    font-size: .84rem;
+  }
+  .nav-item.active {
+    border-left-color: transparent;
+    border-bottom-color: var(--acc);
+  }
+  .sidebar-footer { display: none; }
+  .main { margin-left: 0; }
+  .header { padding: 0 14px; }
+  .header-right { gap: 8px; }
+  .content { padding: 18px 14px; }
+}
+@media (max-width: 420px) {
+  .provider-badge { max-width: 145px; overflow: hidden; }
+  .provider-badge span:last-child { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .header-right .avatar { display: none; }
+}
