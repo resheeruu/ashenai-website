@@ -16,7 +16,7 @@ Open [http://localhost:8000](http://localhost:8000).
 
 This repository is static HTML/CSS/SVG/PNG. It has no Node build, no server-side runtime, and no required environment variables.
 
-- **Cloudflare Pages:** connect this repository, branch `main`, build command `python3 scripts/check_site.py`, output directory `.`.
+- **Cloudflare Pages:** connected project `ashenai-website` deploys from `main` to https://ashenai-website.pages.dev. Build command: `python3 scripts/check_site.py`; output directory: `.`.
 - **Netlify:** connect this repository; `netlify.toml` supplies the build and publish settings.
 - **Vercel:** import this repository; `vercel.json` configures static output and response headers.
 - **Render:** create a Static Site from this repository; `render.yaml` supplies the configuration.
