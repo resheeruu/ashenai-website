@@ -183,6 +183,26 @@
       try {
         const overview = await api("/api/v1/dashboard/overview");
         const usage = overview.usage || {};
+        const configuration = overview.configuration || {};
+        const account = overview.account || {};
+        const providerName = configuration.provider && configuration.model
+          ? String(configuration.provider) + "/" + String(configuration.model)
+          : "No model configured";
+        const providerBadge = document.querySelector("#active-provider");
+        if (providerBadge) providerBadge.textContent = providerName;
+        const setupTitle = document.querySelector("#setup-title");
+        if (setupTitle) setupTitle.textContent = configuration.provider && configuration.model
+          ? "Your AI provider is configured"
+          : "Add an AI provider to get started";
+        const setupDetail = document.querySelector(".content > .card .card-header + div > div:last-child > div:last-child");
+        if (setupDetail) setupDetail.textContent = configuration.provider && configuration.model
+          ? "Provider: " + String(configuration.provider) + " • Model: " + String(configuration.model)
+          : "No default provider or model is configured yet.";
+        const dataStatus = document.querySelector("#data-status");
+        if (dataStatus) {
+          dataStatus.textContent = "Live account data";
+          dataStatus.className = "badge badge-ok";
+        }
         const cards = document.querySelectorAll(".stats-grid .stat-card");
         if (cards[0]) {
           const value = cards[0].querySelector(".stat-value");
@@ -241,8 +261,7 @@
             }
           }
         }
-        const sample = document.querySelector(".header-right .badge-warn");
-        if (sample) sample.textContent = "Partial live data";
+        // Live account/configuration state is rendered above; do not label partial sample data as live.
       } catch (error) {
         status.textContent += " Account connected, but live usage data is unavailable.";
       }
@@ -250,7 +269,7 @@
   }).catch((error) => {
     if (error.status === 401) {
       lockPreviewControls();
-      status.textContent = "Sign in with Discord to load your account. Preview content remains read-only.";
+      status.textContent = "Sign in with Discord to load live account data. This preview is read-only.";
       const login = document.createElement("a");
       login.className = "btn";
       login.href = apiBase + "/auth/discord";
@@ -258,7 +277,7 @@
       actions.append(login);
     } else {
       lockPreviewControls();
-      status.textContent = "The dashboard API could not be reached. Preview content is read-only.";
+      status.textContent = "The dashboard API could not be reached. Live data is unavailable and this preview is read-only.";
     }
   });
 })();
