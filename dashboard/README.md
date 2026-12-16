@@ -1,34 +1,43 @@
-# AshenAI Dashboard API client
+# AshenAI Dashboard
 
-The dashboard remains in preview/read-only mode until a public HTTPS API hostname is configured.
+The dashboard uses the same-origin Pages Functions proxy so the Discord session
+cookie remains first-party on ashenai-website.pages.dev.
 
-## Configure after provisioning HTTPS
+## API routing
 
-Edit `config.js` and set:
+- Browser API base: window.location.origin (configured in config.js).
+- /auth/* and /api/* are forwarded by Cloudflare Pages Functions to the stable
+  dashboard gateway Worker at
+  https://ashenai-dashboard-api-proxy.master-russel159.workers.dev.
+- The gateway Worker forwards through the authenticated Cloudflare Quick Tunnel
+  to the Wispbyte bot API on port 9002.
+- Discord OAuth callback:
+  https://ashenai-website.pages.dev/auth/discord/callback
 
-```js
-window.ASHENAI_CONFIG = Object.freeze({
-  apiBase: "https://api.your-domain.example"
-});
-```
+The Pages Functions preserve request cookies and response Set-Cookie headers.
+The browser never contacts the temporary trycloudflare.com hostname.
 
-The value must be the HTTPS origin serving the AshenAI backend API (no trailing slash). Then set these Wispbyte environment variables:
+## Wispbyte environment
 
-- `DASHBOARD_API_BASE_URL` — same HTTPS API origin.
-- `DISCORD_OAUTH_REDIRECT_URI` — `<API_BASE>/auth/discord/callback`.
-- `DASHBOARD_WEB_ORIGIN` — `https://ashenai-website.pages.dev`.
-- `DASHBOARD_ORIGINS` — include `https://ashenai-website.pages.dev`.
+- DASHBOARD_API_BASE_URL=https://ashenai-website.pages.dev
+- DISCORD_OAUTH_REDIRECT_URI=https://ashenai-website.pages.dev/auth/discord/callback
+- DASHBOARD_WEB_ORIGIN=https://ashenai-website.pages.dev
+- DASHBOARD_ORIGINS=https://ashenai-website.pages.dev
+- TUNNEL_UPDATE_SECRET must match the secret configured on the gateway Worker.
 
-Register the exact redirect URI in the Discord Developer Portal OAuth2 Redirects list.
+Do not expose or commit any secret values.
 
 ## Current integration
 
-- Discord login link and session check use the backend OAuth routes.
-- Account identity is rendered from `GET /api/v1/me`.
-- Overview usage and saved-key metadata use `GET /api/v1/dashboard/overview`.
-- Key metadata can be loaded from `GET /api/v1/dashboard/keys`.
-- Logout uses `POST /api/v1/logout` with the server-issued CSRF token.
-- Cookies are HttpOnly; the browser never receives Discord OAuth tokens or provider API key values.
-- Unfinished controls are disabled. Remaining cards and pages are still marked as preview content until their authenticated read/write endpoints are implemented.
+- Discord login and session checks use the backend OAuth routes.
+- Account identity is rendered from GET /api/v1/me.
+- Overview usage and saved-key metadata use GET /api/v1/dashboard/overview.
+- Key metadata uses GET /api/v1/dashboard/keys.
+- Model and personality read-only settings use GET /api/v1/dashboard/settings.
+- Logout uses POST /api/v1/logout with the server-issued CSRF token.
+- Cookies are HttpOnly, Secure, SameSite=None and host-only on the Pages origin.
+- The browser never receives Discord OAuth tokens or provider API key values.
 
-Do not use the raw Wispbyte IP/port as the API base or OAuth callback. It is plain HTTP and is not suitable for session cookies or OAuth redirects.
+Unfinished write controls remain disabled until their authenticated backend
+endpoints and audit requirements are implemented. Sample charts and any
+unwired controls must remain clearly marked as preview content.
