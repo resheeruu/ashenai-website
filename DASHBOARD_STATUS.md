@@ -61,6 +61,7 @@ Implemented in source, pending live integration verification:
 - OAuth `guilds` scope, encrypted short-lived access-token storage, live Discord guild lookup, Manage Server/Administrator filtering, and bot-installed guild filtering.
 - My Servers page backed by the live guild endpoint.
 - Personal provider add/test/save and delete endpoints with AES-GCM encrypted storage.
+- Personal-key-only Playground endpoint and Template Studio chat test UI; stored keys are decrypted only server-side for the authenticated user.
 - Dashboard provider tests use a separate runtime and require `DASHBOARD_BIFROST_VIRTUAL_KEY` when Bifrost is enabled; no global Discord key fallback.
 - Cloudflare Pages proxy now forwards PUT and DELETE as required by template updates/deletes.
 
