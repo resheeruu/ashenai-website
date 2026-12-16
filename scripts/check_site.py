@@ -48,6 +48,7 @@ class RefParser(HTMLParser):
 
 
 def main() -> int:
+    global checked
     html_files = sorted(ROOT.rglob("*.html"))
     if not html_files:
         print("ERROR: no HTML pages found")
