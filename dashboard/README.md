@@ -41,3 +41,13 @@ Do not expose or commit any secret values.
 Unfinished write controls remain disabled until their authenticated backend
 endpoints and audit requirements are implemented. Sample charts and any
 unwired controls must remain clearly marked as preview content.
+
+
+## AshenAI Community Builder foundation
+
+- Template Marketplace: `/dashboard/templates.html` reads authenticated template records.
+- Template Studio: `/dashboard/template-studio.html` creates and edits private AshenAI JSON templates.
+- Backend endpoints: GET/POST `/api/v1/templates`, GET/PUT/DELETE `/api/v1/templates/{template_id}`.
+- Mutating calls require the CSRF token returned by `/api/v1/me`.
+- The Pages proxy allows GET, POST, PUT, DELETE and OPTIONS. Provider credentials are never part of the template schema.
+- Current release is a private-template foundation. Public publishing, external import adapters, AI assistance, server discovery and deployment reconciliation are not yet enabled.
