@@ -20,3 +20,17 @@ jobs:
           python-version: "3.12"
       - name: Validate local pages and assets
         run: python3 scripts/check_site.py
+      - name: Build and smoke-test Docker image
+        run: |
+          docker build -t ashenai-website:ci .
+          docker run -d --name ashenai-website-ci -p 8080:8080 ashenai-website:ci
+          trap 'docker rm -f ashenai-website-ci >/dev/null 2>&1 || true' EXIT
+          for attempt in $(seq 1 20); do
+            if curl -fsS http://127.0.0.1:8080/healthz >/dev/null; then
+              break
+            fi
+            sleep 1
+          done
+          curl -fsS http://127.0.0.1:8080/healthz | grep -qx ok
+          curl -fsS http://127.0.0.1:8080/ | grep -q 'AshenAI'
+          curl -fsS http://127.0.0.1:8080/dashboard/ | grep -q 'Sample data'
