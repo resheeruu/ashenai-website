@@ -10,7 +10,7 @@ Production website: https://ashenai-website.pages.dev/dashboard/
 - Wispbyte runs the Discord bot, authenticated API, SQLite persistence, and Cloudflare tunnel process.
 - Discord OAuth callback: https://ashenai-website.pages.dev/auth/discord/callback
 
-## Implemented API workflows
+## Implemented API workflows in the latest source
 
 - Discord OAuth Authorization Code + PKCE, one-time state, encrypted OAuth tokens, opaque server-side sessions, HttpOnly/Secure cookies, CSRF validation, logout and session expiry.
 - Account identity and usage overview; saved provider metadata is returned without exposing secrets.
@@ -19,25 +19,41 @@ Production website: https://ashenai-website.pages.dev/dashboard/
 - Supported server configuration read/write with fresh Discord permission checks.
 - Private template CRUD with strict schema validation and owner isolation.
 - Personal-key-only Playground and AI template suggestions, with schema validation and explicit review.
-- Preview-first template installation, safe Discord structure creation, installation history, and rollback for supported settings.
-- External Discord guild-template import is integrated in the bot API and Template Studio source; production availability depends on Wispbyte deploying the latest main commit.
+- Read-only installation preview; confirmed installation creates only missing supported roles, categories, text channels and voice channels.
+- Installation snapshots record created resource IDs; partial failures are marked, installation history is visible, and rollback removes only resources created by that installation and restores supported AI settings.
+- Public Discord guild-template import through the documented Discord API. Import accepts direct `discord.new` links or Discord template codes, normalizes supported structure, excludes the implicit @everyone role, strips elevated role permissions, and reports unsupported channel types.
+- Community publishing workflow: creators submit private templates for review; the configured bot owner can inspect, approve or reject; only approved templates become public. Editing a pending template invalidates its previous submission.
+- Template Studio includes direct Discord-template import and submission controls. Owner dashboard includes the review queue.
 
 ## Frontend control policy
 
-Only pages with implemented authenticated write endpoints expose write controls:
+Pages with implemented authenticated workflows:
 - `providers.html`
 - `server-settings.html`
 - `templates.html`
 - `template-studio.html`
+- `template-review.html` (owner-only API authorization)
 
-Legacy model/personality/character/privacy/insights/owner mockups remain read-only. The overview shows live account/configuration data and does not fabricate usage history. A page build passing does not prove Discord OAuth, session cookies, or bot API connectivity; those require live end-to-end checks.
+Legacy model/personality/character/privacy/insights mockups remain read-only. The overview shows live account/configuration data and does not fabricate usage history.
+
+A website build passing does not prove Discord OAuth, session cookies, or bot API connectivity; those require live end-to-end checks.
+
+## Current limitations
+
+- Xenon and DiscordTemplates.me gallery pages are not scraped and no undocumented external APIs are used. Users must paste the direct Discord template link exposed by a gallery.
+- The native importer preserves only AshenAI-supported Discord structure. Unsupported channel types and some channel permission settings are not imported.
+- Template version snapshots/changelogs, remix/restore, favorites, ratings and reports are not implemented yet.
+- AI suggestions currently return a validated replacement draft for user review; fine-grained per-change accept/reject is still pending.
+- Live Discord OAuth, real-server deployment/rollback and provider routing must be verified against the production bot after it is updated.
 
 ## Deployment and remaining production checks
 
 - Cloudflare Pages project `ashenai-website` deploys from `main`; build command is `python3 scripts/check_site.py`.
-- Wispbyte server `Ashenai` pulls `resheeruu/AshenAI` `main` and restarts the bot on deploy.
-- The gateway currently uses a Cloudflare Quick Tunnel. Cloudflare Quick Tunnel URLs are temporary and can be rate-limited. The bot now backs off after rate-limit errors, but this is a mitigation, not a permanent tunnel.
-- A persistent named Cloudflare Tunnel requires a domain/zone in the Cloudflare account and a managed tunnel credential. The connected Cloudflare account did not return an available zone or named tunnel, so do not claim that a named tunnel is configured.
-- Before calling the dashboard fully live, verify: current Worker KV origin is fresh; Worker `/healthz` returns `service=ashenai-api` and `status=ok`; OAuth login/callback and session cookie persist; `/api/v1/me`, provider save/delete, server settings, template CRUD/import, and logout work in a real browser; unauthorized users cannot mutate; and mobile navigation is usable.
+- Wispbyte server `Ashenai` pulls `resheeruu/AshenAI` `main` and restarts the bot on deploy. This implementation has been committed to GitHub but has not been deployed to Wispbyte from this task.
+- The latest source test workflow and Docker image build passed on the verified checkpoint. The website Docker smoke-test workflow was corrected to check the current dashboard's `Setup Status` heading rather than a removed `Sample data` label; verify the newest workflow result before release.
+- The gateway currently uses a Cloudflare Quick Tunnel. Cloudflare Quick Tunnel URLs are temporary and can be rate-limited. The bot backs off after rate-limit errors, but this is a mitigation, not a permanent tunnel.
+- A persistent named Cloudflare Tunnel requires a domain/zone in the Cloudflare account and a managed tunnel credential. Do not claim that a named tunnel is configured unless it is verified.
+
+Before calling the dashboard fully live, verify: current Worker KV origin is fresh; Worker `/healthz` returns `service=ashenai-api` and `status=ok`; OAuth login/callback and session cookie persist; `/api/v1/me`, provider save/delete, server settings, template CRUD/import, submit/review, installation/rollback and logout work in a real browser; unauthorized users cannot mutate; and mobile navigation is usable.
 
 Never paste secrets into this document or commit environment values.
