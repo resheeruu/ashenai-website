@@ -2,6 +2,17 @@
 
 Production dashboard: https://ashenai-website.pages.dev/dashboard/
 
+## Latest source and infrastructure reconciliation — 2026-12-17
+
+- Current backend `main`: `aaf04a50eb736aadf2cfc97f5a33157f52cc2f32`.
+- The last recorded Wispbyte live bot commit is `fd8e7768d825fc9378abac03f70ddac1b01dabb3`, which is 11 commits behind current backend `main`. The recorded live bot/relay health checks succeeded on that older commit; the latest source changes have not yet been proven on the live Wispbyte runtime.
+- Latest website `main`: `269ea77189817158237aa8aa20ca425f24e0babb`; website checks and Pages deployment passed.
+- Cloudflare OAuth Worker `ashenai` is deployed and has D1/KV bindings. Its D1 schema was queried and includes `users`, `user_keys`, and `oauth_tickets`.
+- The live secret inventory for Worker `ashenai` was empty during the 17 December inspection. This is the separate OpenRouter OAuth/PKCE Worker, not the Discord dashboard login flow. Configure `OAUTH_SECRET`, `MASTER_KEY_B64`, and `GATEWAY_AUTH_SECRET` before relying on OpenRouter OAuth.
+- The dashboard proxy Worker `ashenai-dashboard-api-proxy` has its `DASHBOARD_RELAY` Durable Object binding and `TUNNEL_UPDATE_SECRET` secret binding. Its current bot-side transport is the authenticated outbound WebSocket relay; Quick Tunnel is not part of the active design.
+- Bifrost source integration, pinned Compose deployment, and separate runtime/dashboard virtual-key handling are committed. Bifrost has not yet been hosted or enabled in Wispbyte; do not enable `BIFROST_URL` until the separate service and both virtual keys are verified.
+- Backend tests and Docker build workflows for the newest source checkpoint are still running at the time of this status update. Use the live GitHub Actions page before declaring the latest `main` fully verified.
+
 ## Production checkpoint
 
 - Website repository: `resheeruu/ashenai-website`, branch `main`; Cloudflare Pages deploys this branch.
