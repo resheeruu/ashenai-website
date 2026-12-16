@@ -2,7 +2,7 @@
 
 Production website: https://ashenai-website.pages.dev/dashboard/
 
-## Architecture
+## Unified website experience\n\nThe public landing page, command reference, provider guides, legal pages, status page and authenticated dashboard share one origin and brand system. Dashboard pages now load a shared top navigation and normalized workspace sidebar from `dashboard/shared-shell.js`, with the public site's ember palette, logo and typography in `dashboard/css/dashboard.css`. Public pages link to the dashboard and dashboard pages link back to Home, Commands, Guides and Status. The full visual asset/reference inventory is documented in `ASSET_GUIDE.md`.\n\n## Architecture
 
 - Cloudflare Pages serves the static dashboard and same-origin `/auth/*` and `/api/*` Functions.
 - Pages Functions forward to the Cloudflare Worker gateway. Browser JavaScript never calls a temporary tunnel hostname.
