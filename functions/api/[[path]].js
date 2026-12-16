@@ -3,8 +3,8 @@ const UPSTREAM = "https://ashenai-dashboard-api-proxy.master-russel159.workers.d
 export async function onRequest({ request }) {
   const incoming = new URL(request.url);
   const target = new URL(incoming.pathname + incoming.search, UPSTREAM);
-  if (!["GET", "POST", "OPTIONS"].includes(request.method)) {
-    return new Response("Method not allowed", { status: 405, headers: { Allow: "GET, POST, OPTIONS" } });
+  if (!["GET", "POST", "PUT", "DELETE", "OPTIONS"].includes(request.method)) {
+    return new Response("Method not allowed", { status: 405, headers: { Allow: "GET, POST, PUT, DELETE, OPTIONS" } });
   }
   try {
     const upstream = await fetch(new Request(target.toString(), request));
