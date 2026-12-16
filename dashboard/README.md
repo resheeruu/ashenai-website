@@ -1,69 +1,62 @@
 # AshenAI Dashboard
 
-The dashboard uses the same-origin Pages Functions proxy so the Discord session
-cookie remains first-party on ashenai-website.pages.dev.
+The dashboard is served by Cloudflare Pages at https://ashenai-website.pages.dev/dashboard/. Its browser API uses same-origin Pages Functions so the Discord session cookie remains first-party on the Pages hostname.
 
-## API routing
+## Production routing
 
-- Browser API base: window.location.origin (configured in config.js).
-- /auth/* and /api/* are forwarded by Cloudflare Pages Functions to the stable
-  dashboard gateway Worker at
-  https://ashenai-dashboard-api-proxy.master-russel159.workers.dev.
-- The gateway Worker forwards through the authenticated Cloudflare Quick Tunnel
-  to the Wispbyte bot API on port 9002.
-- Discord OAuth callback:
-  https://ashenai-website.pages.dev/auth/discord/callback
+- Browser API base: `window.location.origin` (configured in `config.js`).
+- `/auth/*` and `/api/*` are forwarded by Cloudflare Pages Functions to `https://ashenai-dashboard-api-proxy.master-russel159.workers.dev`.
+- The Worker routes requests through the `DashboardRelay` Durable Object.
+- Wispbyte's bot process opens an authenticated outbound WebSocket to the Worker at `/_internal/agent`. The shared `TUNNEL_UPDATE_SECRET` is sent as a bearer token and is never exposed to browser code.
+- The Durable Object forwards requests over that live connection to the bot's API on `127.0.0.1:9002`; the API is not bound to a public interface.
+- Discord OAuth callback: `https://ashenai-website.pages.dev/auth/discord/callback`.
 
-The Pages Functions preserve request cookies and response Set-Cookie headers.
-The browser never contacts the temporary trycloudflare.com hostname.
+This relay uses the existing `pages.dev` and `workers.dev` addresses. It does not depend on a Cloudflare Quick Tunnel, temporary `trycloudflare.com` hostname, purchased domain, or public bot API port.
 
 ## Wispbyte environment
 
-- DASHBOARD_API_BASE_URL=https://ashenai-website.pages.dev
-- DISCORD_OAUTH_REDIRECT_URI=https://ashenai-website.pages.dev/auth/discord/callback
-- DASHBOARD_WEB_ORIGIN=https://ashenai-website.pages.dev
-- DASHBOARD_ORIGINS=https://ashenai-website.pages.dev
-- TUNNEL_UPDATE_SECRET must match the secret configured on the gateway Worker.
+- `API_HOST=127.0.0.1`
+- `API_PORT=9002`
+- `DASHBOARD_API_BASE_URL=https://ashenai-website.pages.dev`
+- `DISCORD_OAUTH_REDIRECT_URI=https://ashenai-website.pages.dev/auth/discord/callback`
+- `DASHBOARD_WEB_ORIGIN=https://ashenai-website.pages.dev`
+- `DASHBOARD_ORIGINS=https://ashenai-website.pages.dev`
+- `TUNNEL_UPDATE_SECRET`: must match the Cloudflare Worker secret.
 
-Do not expose or commit any secret values.
+Do not expose or commit secret values. The production Worker must retain its `DASHBOARD_RELAY` Durable Object binding and `TUNNEL_UPDATE_SECRET` secret.
 
-## Current integration
+## Authentication and data handling
 
-- Discord login and session checks use the backend OAuth routes.
-- Account identity is rendered from GET /api/v1/me.
-- Overview usage and saved-key metadata use GET /api/v1/dashboard/overview.
-- Key metadata uses GET /api/v1/dashboard/keys.
-- Model and personality read-only settings use GET /api/v1/dashboard/settings.
-- Logout uses POST /api/v1/logout with the server-issued CSRF token.
+- Discord OAuth uses Authorization Code + PKCE S256 and the `identify` and `guilds` scopes.
+- State is validated server-side; sessions use opaque cookies and server-side token hashes.
 - Cookies are HttpOnly, Secure, SameSite=None and host-only on the Pages origin.
-- The browser never receives Discord OAuth tokens or provider API key values.
+- `GET /api/v1/me` returns the signed-in Discord identity and CSRF token.
+- Discord access and refresh tokens are encrypted at rest and never returned to the browser.
+- Mutations require the server-issued CSRF token and repeat Discord permission checks where guild permissions are involved.
+- Personal provider keys are tested server-side, encrypted at rest, and never returned to the browser.
+- Dashboard provider requests use the separate personal-key runtime and never fall back to the operator's global Discord key.
 
-Unfinished write controls remain disabled until their authenticated backend
-endpoints and audit requirements are implemented. Sample charts and any
-unwired controls must remain clearly marked as preview content.
+## Implemented workflows
 
+- Account identity, provider/model overview, usage aggregates returned by the API, and safe saved-key metadata.
+- Personal provider add/test/remove.
+- Manageable Discord server discovery and supported server settings, including response-channel restrictions, QOTD channel, Key Guard, auto-thread, personality, system prompt, lore, and per-channel personas.
+- Private template creation and editing with schema validation and owner isolation.
+- Public template submission/review, publishing, version snapshots/restoration, favorites, ratings, reviews, reports, and creator notifications.
+- Discord template import from direct `discord.new` links/codes and supported individual Xenon / DiscordTemplates.me detail URLs.
+- Personal-key-only AI template suggestions and playground.
+- Preview-first server template installation, installation history, and rollback of supported changes.
 
-## AshenAI Community Builder foundation
+The API and UI enforce authentication independently. Unauthenticated dashboard pages show a Discord sign-in prompt and lock controls that can write or change data. Backend authorization remains authoritative even if a client-side control is bypassed.
 
-- Template Marketplace: `/dashboard/templates.html` reads authenticated template records.
-- Template Studio: `/dashboard/template-studio.html` creates and edits private AshenAI JSON templates.
-- Backend endpoints: GET/POST `/api/v1/templates`, GET/PUT/DELETE `/api/v1/templates/{template_id}`.
-- Mutating calls require the CSRF token returned by `/api/v1/me`.
-- The Pages proxy allows GET, POST, PUT, DELETE and OPTIONS. Provider credentials are never part of the template schema.
-- Current release is a private-template foundation. Public publishing, external import adapters, AI assistance, server discovery and deployment reconciliation are not yet enabled.
+## Preview-only and known limitations
 
-- My Servers now uses GET /api/v1/servers. OAuth requests identify + guilds, stores the access token encrypted at rest, and fetches the current guild list from Discord on demand. Results are filtered to Manage Server/Administrator and bot-installed guilds.
-- My AI Providers uses POST /api/v1/dashboard/keys to test and encrypt a personal key, and DELETE /api/v1/dashboard/keys/{provider} to revoke it. Keys are never returned to the browser.
-- Dashboard provider tests use a separate dashboard runtime. In Bifrost mode they require DASHBOARD_BIFROST_VIRTUAL_KEY; they do not reuse BIFROST_VIRTUAL_KEY or any global Discord provider key.
-- Template creation and editing use the strict native schema and private-only CRUD endpoints. Publishing and external import are not enabled yet.
+- Usage history and provider performance charts are not collected yet; the Insights page intentionally shows an unavailable-state message rather than sample statistics.
+- Legacy model, personality, character, privacy, and owner-metrics mockups remain read-only until their APIs are implemented.
+- The marketplace links to external template galleries; it does not embed their gallery search/index. Import uses individual public detail URLs.
+- The native importer supports only AshenAI's declarative schema. Unsupported Discord structures and permission overrides are reported or omitted; imported code is never executed.
+- A real user sign-in and account-owned mutation flow must still be verified in a browser after the owner completes Discord OAuth. Never use a real provider key as a synthetic test credential.
 
+## Local validation
 
-## Template Studio and server AI configuration
-
-- The marketplace ships curated read-only starter templates: Gaming Community, Study & Education Hub, Developer Community, Anime & Social Lounge, and Professional Community. Database seeding is idempotent.
-- Public templates are opened as private editable copies. Private drafts remain editable by their owner only.
-- AI Template Assistant uses the signed-in user's saved personal provider key, returns a schema-validated draft, and requires explicit accept/discard. It never uses the operator's global Discord key.
-- Server AI template installation is preview-first and requires Manage Server plus CSRF validation. The current installer applies only the default personality, system instructions, lore and channel personas whose channel IDs exist in the target server. It does not create roles/channels or modify provider credentials.
-- Each AI settings install stores a rollback snapshot. The dashboard lists recent installations and can restore the selected snapshot.
-- My Servers settings also edit existing safe settings: response channel, Key Guard, automatic threads, default personality, system instructions and lore.
-- Xenon/DiscordTemplates imports, public user publishing/reviews, and full role/channel reconciliation are not enabled yet. External templates must be converted into the native schema and reviewed; arbitrary imported code is never executed.
+Run `python3 scripts/check_site.py` from the repository root to validate local HTML and CSS asset references. This does not test JavaScript runtime behavior or live API integration.
