@@ -26,12 +26,8 @@ Before publishing
 -----------------
 The invite and support links are already filled in:
 
-  bot invite    https://discord.com/oauth2/authorize?client_id=1579022649714155532
-                &permissions=275414862848&integration_type=0&scope=bot+applications.commands
-                (scopes bot + applications.commands; the six permissions the
-                build guide calls for: View Channels, Send Messages, Send
-                Messages in Threads, Embed Links, Read Message History,
-                Manage Webhooks)
+  bot invite    https://discord.com/oauth2/authorize?client_id=1579022649714155532&permissions=8&integration_type=0&scope=applications.commands%20bot
+                (scope bot + applications.commands; permissions=8 Administrator)
 
   support       https://discord.gg/q98Cx96pA
 
@@ -46,3 +42,31 @@ Running locally
   python3 -m http.server 8000
 
 The same files are mirrored in the bot repository under website/.
+
+v2 source additions (from /sdcard/Download/ashenai v2)
+------------------------------------------------------
+  index.html               The v2 landing page from the Visual Guide
+                           revision 1 pack (animated intro + 7-scene tour,
+                           47.5 KB). It replaced the original landing page;
+                           the three invite buttons point at the real bot
+                           invite and the footer links to Commands, Privacy,
+                           Terms, Status, the support server, and GitHub.
+  landing-v2-source.html   The earlier 45.8 KB reference variant of the v2
+                           landing page, kept for comparison; index.html
+                           above is the live page.
+  brand/                   The 8 official brand assets: hexagon/ember SVG,
+                           32px favicon, 512px icons (dark/light/transparent),
+                           ember mascot and 1200x630 social preview.
+                           Palette: #121212 / #1E1E22 / #E9ECEF / #E8590C.
+
+Starter + share additions (Launch Plan D4/H1/G1)
+------------------------------------------------
+  privacy.html, terms.html The starter paragraphs from Launch Plan Part H1:
+                           starter allowance, limits, what we store for it,
+                           fair use. Required before a public launch (D7).
+  all pages                og:image / twitter:card meta pointing at
+                           brand/ashenai-social-preview-1200x630.png. The
+                           paths are relative: switch them to absolute
+                           https:// URLs once the site has a domain.
+  commands.html            /starter and /mode cards (Setup & Account) and the
+                           ash <action> card (Chat).
