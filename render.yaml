@@ -1,0 +1,19 @@
+services:
+  - type: web
+    name: ashenai-website
+    runtime: static
+    buildCommand: python3 scripts/check_site.py
+    staticPublishPath: .
+    headers:
+      - path: /*
+        name: X-Content-Type-Options
+        value: nosniff
+      - path: /*
+        name: Referrer-Policy
+        value: strict-origin-when-cross-origin
+      - path: /*
+        name: X-Frame-Options
+        value: DENY
+      - path: /dashboard/*
+        name: Cache-Control
+        value: no-store
