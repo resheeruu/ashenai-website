@@ -10,6 +10,7 @@
   let csrfToken = "";
   const panel = document.createElement("section");
   panel.className = "card";
+  panel.id = "ashenai-account-panel";
   panel.setAttribute("aria-live", "polite");
   panel.style.marginBottom = "18px";
   const heading = document.createElement("h2");
@@ -24,6 +25,14 @@
   actions.style.flexWrap = "wrap";
   panel.append(heading, status, actions);
   main.insertBefore(panel, main.firstChild);
+
+  const lockPreviewControls = () => {
+    main.querySelectorAll("button, input, select, textarea").forEach((control) => {
+      if (panel.contains(control)) return;
+      control.disabled = true;
+      control.setAttribute("aria-disabled", "true");
+    });
+  };
 
   const button = (label, onClick) => {
     const el = document.createElement("button");
@@ -57,13 +66,15 @@
   window.AshenAI = Object.freeze({ api, getApiBase: () => apiBase });
 
   if (!apiBase) {
-    status.textContent = "Live account connection is not configured yet. This page is still showing preview content; sign-in and changes are disabled.";
+    status.textContent = "Live account connection is not configured yet. This page is showing preview content; sign-in and changes are disabled.";
+    lockPreviewControls();
     return;
   }
 
   status.textContent = "Checking Discord session…";
   api("/api/v1/me").then(async (identity) => {
     csrfToken = identity.csrfToken || "";
+    lockPreviewControls();
     const user = identity.user || {};
     heading.textContent = "Connected Discord account";
     status.textContent = user.globalName || user.username || user.id || "Discord account connected";
@@ -152,13 +163,14 @@
           }
         }
         const sample = document.querySelector(".header-right .badge-warn");
-        if (sample) sample.textContent = "Live account data";
+        if (sample) sample.textContent = "Partial live data";
       } catch (error) {
         status.textContent += " Account connected, but live usage data is unavailable.";
       }
     }
   }).catch((error) => {
     if (error.status === 401) {
+      lockPreviewControls();
       status.textContent = "Sign in with Discord to load your account. Preview content remains read-only.";
       const login = document.createElement("a");
       login.className = "btn";
@@ -166,6 +178,7 @@
       login.textContent = "Continue with Discord";
       actions.append(login);
     } else {
+      lockPreviewControls();
       status.textContent = "The dashboard API could not be reached. Preview content is read-only.";
     }
   });
