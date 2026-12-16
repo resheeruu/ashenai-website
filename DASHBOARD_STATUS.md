@@ -60,6 +60,8 @@ Implemented in source, pending live integration verification:
 - Template Marketplace and Template Studio pages for private drafts.
 - OAuth `guilds` scope, encrypted short-lived access-token storage, live Discord guild lookup, Manage Server/Administrator filtering, and bot-installed guild filtering.
 - My Servers page backed by the live guild endpoint.
+- Server configuration GET/PUT APIs recheck current Discord permissions and expose only existing allowed-channel, Key Guard, auto-thread and lore settings. No Discord channels or roles are created/deleted by these settings endpoints.
+- My Servers cards link to the live server settings editor.
 - Personal provider add/test/save and delete endpoints with AES-GCM encrypted storage.
 - Personal-key-only Playground endpoint and Template Studio chat test UI; stored keys are decrypted only server-side for the authenticated user.
 - Dashboard provider tests use a separate runtime and require `DASHBOARD_BIFROST_VIRTUAL_KEY` when Bifrost is enabled; no global Discord key fallback.
