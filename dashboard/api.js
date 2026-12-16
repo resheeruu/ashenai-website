@@ -80,8 +80,7 @@
       "/dashboard/providers.html",
       "/dashboard/server-settings.html",
       "/dashboard/templates.html",
-      "/dashboard/template-studio.html",
-      "/dashboard/template-review.html"
+      "/dashboard/template-studio.html"
     ]);
     if (!writablePages.has(location.pathname)) lockPreviewControls();
     const user = identity.user || {};
