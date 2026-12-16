@@ -56,3 +56,14 @@ unwired controls must remain clearly marked as preview content.
 - My AI Providers uses POST /api/v1/dashboard/keys to test and encrypt a personal key, and DELETE /api/v1/dashboard/keys/{provider} to revoke it. Keys are never returned to the browser.
 - Dashboard provider tests use a separate dashboard runtime. In Bifrost mode they require DASHBOARD_BIFROST_VIRTUAL_KEY; they do not reuse BIFROST_VIRTUAL_KEY or any global Discord provider key.
 - Template creation and editing use the strict native schema and private-only CRUD endpoints. Publishing and external import are not enabled yet.
+
+
+## Template Studio and server AI configuration
+
+- The marketplace ships curated read-only starter templates: Gaming Community, Study & Education Hub, Developer Community, Anime & Social Lounge, and Professional Community. Database seeding is idempotent.
+- Public templates are opened as private editable copies. Private drafts remain editable by their owner only.
+- AI Template Assistant uses the signed-in user's saved personal provider key, returns a schema-validated draft, and requires explicit accept/discard. It never uses the operator's global Discord key.
+- Server AI template installation is preview-first and requires Manage Server plus CSRF validation. The current installer applies only the default personality, system instructions, lore and channel personas whose channel IDs exist in the target server. It does not create roles/channels or modify provider credentials.
+- Each AI settings install stores a rollback snapshot. The dashboard lists recent installations and can restore the selected snapshot.
+- My Servers settings also edit existing safe settings: response channel, Key Guard, automatic threads, default personality, system instructions and lore.
+- Xenon/DiscordTemplates imports, public user publishing/reviews, and full role/channel reconciliation are not enabled yet. External templates must be converted into the native schema and reviewed; arbitrary imported code is never executed.
