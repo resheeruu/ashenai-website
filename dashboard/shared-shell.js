@@ -1,6 +1,37 @@
 /* Shared AshenAI site navigation for authenticated dashboard pages. */
 (() => {
   "use strict";
+  // Load the shared authentication gate on every dashboard page, including legacy pages.
+  // Pages with a dedicated API client already present keep their existing load order.
+  const ensureDashboardApi = () => {
+    if (window.AshenAI || document.querySelector('script[src$="api.js"]')) return;
+    const loadApi = () => {
+      if (window.AshenAI) return;
+      const script = document.createElement("script");
+      script.src = "/dashboard/api.js";
+      script.dataset.ashenaiApi = "";
+      document.head.append(script);
+    };
+    if (window.ASHENAI_CONFIG) {
+      loadApi();
+      return;
+    }
+    const config = document.createElement("script");
+    config.src = "/dashboard/config.js";
+    config.onload = loadApi;
+    config.onerror = () => {
+      const main = document.querySelector(".main");
+      if (main) {
+        const notice = document.createElement("p");
+        notice.className = "form-hint";
+        notice.textContent = "Dashboard authentication could not be initialized. Reload the page to try again.";
+        main.insertBefore(notice, main.firstChild);
+      }
+    };
+    document.head.append(config);
+  };
+  ensureDashboardApi();
+
   if (document.querySelector("[data-ashenai-site-nav]")) return;
 
   const path = location.pathname;
