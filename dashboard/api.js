@@ -100,6 +100,47 @@
       }
     }));
 
+    if (location.pathname.endsWith("/dashboard/keys.html")) {
+      try {
+        const payload = await api("/api/v1/dashboard/keys");
+        const tbody = document.querySelector(".table tbody");
+        if (tbody) {
+          tbody.replaceChildren();
+          const keys = Array.isArray(payload.keys) ? payload.keys : [];
+          if (!keys.length) {
+            const row = document.createElement("tr");
+            const cell = document.createElement("td");
+            cell.colSpan = 5;
+            cell.textContent = "No saved provider keys";
+            row.append(cell);
+            tbody.append(row);
+          } else {
+            for (const key of keys) {
+              const row = document.createElement("tr");
+              const values = [
+                key.provider,
+                key.createdAt ? new Date(key.createdAt * 1000).toLocaleDateString() : "—",
+                key.lastUsed ? new Date(key.lastUsed * 1000).toLocaleString() : "Never",
+                key.status === "error" ? "Needs attention" : "Saved",
+                "—"
+              ];
+              for (const value of values) {
+                const cell = document.createElement("td");
+                cell.textContent = String(value);
+                row.append(cell);
+              }
+              tbody.append(row);
+            }
+          }
+        }
+        const sample = document.querySelector(".header-right .badge-warn");
+        if (sample) sample.textContent = "Live key metadata";
+        status.textContent += " Key values remain hidden; management actions are not enabled yet.";
+      } catch (error) {
+        status.textContent += " Live key metadata is unavailable.";
+      }
+    }
+
     if (location.pathname.endsWith("/dashboard/") || location.pathname.endsWith("/dashboard/index.html")) {
       try {
         const overview = await api("/api/v1/dashboard/overview");
