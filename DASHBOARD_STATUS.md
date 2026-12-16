@@ -25,7 +25,7 @@ Production website: https://ashenai-website.pages.dev/dashboard/
 - Community publishing workflow: creators submit private templates for review; the configured bot owner can inspect, approve or reject; only approved templates become public. Editing a pending template invalidates its previous submission.
 - Template version snapshots, changelog notes, history listing and restore-as-new-version are implemented. Existing templates are seeded with their current version during database initialization.
 - Template Studio includes direct Discord-template import, submission controls, and field-level AI suggestion approval so creators can apply only selected changed sections.
-- Marketplace engagement includes persistent favorites, 1–5 star ratings, editable written reviews, and user reports. Owner moderation can dismiss reports or hide a published template without deleting the creator's draft.
+- Marketplace engagement includes persistent favorites, 1–5 star ratings, editable written reviews, and user reports. Owner moderation can dismiss reports or hide a published template without deleting the creator's draft. The marketplace also includes a saved-favorites filter.
 
 ## Frontend control policy
 
