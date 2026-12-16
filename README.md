@@ -1,6 +1,6 @@
 # AshenAI Website
 
-Static public website for AshenAI: landing page, command reference, provider guides, legal pages, service status, and dashboard design previews.
+Public AshenAI website and dashboard: landing page, command reference, provider guides, legal pages, service status, Discord OAuth account area, personal provider connections, server settings, and template tools.
 
 ## Run locally
 
@@ -28,13 +28,17 @@ See [DEPLOYMENT.md](DEPLOYMENT.md) for provider-specific details and [DASHBOARD_
 ## Repository layout
 
 - `index.html`, `commands.html`, `status.html`, `privacy.html`, `terms.html`: public pages.
-- `dashboard/`: dashboard UI concepts and page mockups.
+- `dashboard/`: authenticated dashboard pages and read-only preview pages.
 - `guides/`: provider setup guides.
 - `brand/`, `images/`: site artwork and screenshots.
 - `scripts/check_site.py`: dependency-free local-link and asset validation.
 
-## Important
+## Dashboard security boundary
 
-The dashboard pages currently contain sample/demo data. They are design previews, not authenticated account management. Do not use the sample figures as real service metrics or enter production API keys into these static pages. A secure dashboard needs a deployed authenticated API and persistent storage; see [DASHBOARD_STATUS.md](DASHBOARD_STATUS.md).
+The dashboard uses Discord OAuth with server-side sessions. Personal provider keys are sent only to the bot API, tested server-side, encrypted at rest, and never returned to browser code. Server and template changes require a valid session, CSRF token, and backend permission checks.
+
+Live workflows include account overview, personal provider add/test/remove, manageable server discovery, supported server settings, private template CRUD, AI template suggestions/playground, preview-first server template installation, and rollback of supported AI settings. Legacy model, personality, character, privacy, insights, and owner mockups remain read-only until their write APIs are implemented. Usage values are shown only when returned by the API; unsupported metrics are not fabricated.
+
+The dashboard gateway currently uses a Cloudflare Quick Tunnel to reach the Wispbyte API. Quick Tunnel hostnames are temporary; a persistent named Tunnel requires a controlled DNS zone and Cloudflare Tunnel credentials. Do not treat the gateway as production-reliable until its live health check passes and a persistent tunnel or equivalent stable origin is configured. See [DASHBOARD_STATUS.md](DASHBOARD_STATUS.md).
 
 The invite/support destinations and brand/legal statements should be reviewed before public launch. Keep the footer disclaimer: “Not affiliated with Discord or any AI provider.”
