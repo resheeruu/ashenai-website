@@ -42,7 +42,7 @@ A website build passing does not prove Discord OAuth, session cookies, or bot AP
 
 ## Current limitations
 
-- Xenon and DiscordTemplates.me gallery pages are not scraped and no undocumented external APIs are used. Users must paste the direct Discord template link exposed by a gallery.
+- Individual Xenon template detail URLs and DiscordTemplates.me template detail URLs are supported by the importer. Xenon pages provide the public Discord template code; DiscordTemplates.me pages are fetched only from the exact allowlisted host and parsed for their official `discord.new` link. Gallery index browsing/search is not embedded in AshenAI, and no undocumented APIs or arbitrary URL fetching are used.
 - The native importer preserves only AshenAI-supported Discord structure. Unsupported channel types and some channel permission settings are not imported.
 - Remix/duplicate attribution and creator-facing update notifications are not implemented yet.
 - AI suggestions return a validated structured draft and the Studio now supports selecting changed sections before applying them; per-field diffing inside a complex nested section is not yet granular.
