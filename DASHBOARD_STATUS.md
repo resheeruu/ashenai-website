@@ -6,7 +6,7 @@ Production dashboard: https://ashenai-website.pages.dev/dashboard/
 
 - Website repository: `resheeruu/ashenai-website`, branch `main`; Cloudflare Pages deploys this branch.
 - Bot repository: `resheeruu/AshenAI`, branch `main`.
-- Wispbyte live bot commit: `b1aafab`; deployment status `success`.
+- Wispbyte live bot commit: `fd8e7768d825fc9378abac03f70ddac1b01dabb3`; deployment status `success`.
 - Wispbyte server: running; Discord bot connected as `AshenAI#1467`.
 - Dashboard relay: startup log confirms `dashboard relay connected`.
 - Cloudflare Worker: `ashenai-dashboard-api-proxy`; active Durable Object binding `DASHBOARD_RELAY` to class `DashboardRelay`; active Worker version serves 100% of traffic.
@@ -24,17 +24,18 @@ This design uses the existing `pages.dev` and `workers.dev` hostnames. It does n
 
 ## Live checks completed
 
-Checked on 2026-12-17:
+Checked on 2026-12-17 (latest verification pass):
 
 - Public homepage and dashboard return HTTP 200.
 - Same-origin Pages API `/api/v1` returns HTTP 200 through Pages Functions, Worker, Durable Object, and bot API.
-- Worker `/healthz` returns `status=ok` and `bot_ready=true`.
-- Worker `/readyz` returns `status=ready`.
+- Same-origin `/api/v1` returns the API information document (HTTP 200); `/api/v1/me`, `/api/v1/dashboard/overview`, and `/api/v1/servers` return HTTP 401 when no Discord session cookie is present, as expected.
 - Unauthenticated `/api/v1/me` and dashboard overview requests return HTTP 401 as expected.
-- Discord OAuth start redirects to Discord authorization with the configured Pages callback and PKCE S256 parameters.
-- A callback with an invalid OAuth state is rejected with HTTP 400.
+- Discord OAuth start reaches `discord.com/oauth2/authorize` with `response_type=code`, `scope=identify guilds`, the configured Pages callback, and `code_challenge_method=S256`.
+- A callback with an invalid OAuth state is rejected with HTTP 400 and `Invalid OAuth state.`
 - Wispbyte console confirms the API binds to loopback, the dashboard relay connects, slash commands sync, and the Discord gateway reaches READY.
-- GitHub Actions Tests and Docker image build both succeeded for bot commit `b1aafab870e306794e2c39d964095a0fc367a75c`.
+- GitHub Actions Tests and Docker image build both succeeded for bot commit `fd8e7768d825fc9378abac03f70ddac1b01dabb3`.
+- Browser smoke tests covered nine dashboard routes (overview, My Servers, My AI Providers, Template Marketplace, Template Studio, Server Settings, Insights, Model, and Personality); all rendered without page-level JavaScript errors or broken images.
+- Unauthenticated provider, marketplace, template-studio, and server-settings controls remain disabled until a Discord session is present.
 - Public browser smoke testing confirmed the dashboard, My Servers, My AI Providers, Template Marketplace, Template Studio, and Server Settings pages load. Primary navigation links worked and no visible layout/runtime failures were reported.
 - Insights is not a blank page; it displays an explicit unavailable-state message because usage history is not collected.
 
@@ -55,7 +56,7 @@ These checks prove the unauthenticated production transport and bot readiness. T
 
 ## Known limitations and remaining end-to-end gate
 
-- The owner has not yet completed Discord sign-in in the test browser. Therefore the real authenticated callback, persistent session cookie, account identity rendering, provider-key mutation, server settings mutation, template publishing, installation, rollback, and logout have not been exercised with the owner's live Discord account.
+- The isolated QA browser does not contain the owner's Discord session. Therefore the real authenticated callback, persistent session cookie, account identity rendering, provider-key mutation, server settings mutation, template publishing, installation, rollback, and logout have not been exercised with the owner's live Discord account. The OAuth redirect and invalid-state rejection were verified without completing sign-in.
 - Do not test provider save/delete with a fabricated or real production API key. Verify those actions only when the owner is signed in and explicitly supplies a test credential or chooses a safe test provider.
 - Usage history and provider-performance charts are not collected; the Insights page intentionally shows an unavailable-state message and does not invent metrics.
 - Legacy model, personality, character, privacy, and owner-metrics mockups remain read-only.
