@@ -23,6 +23,7 @@ Production website: https://ashenai-website.pages.dev/dashboard/
 - Installation snapshots record created resource IDs; partial failures are marked, installation history is visible, and rollback removes only resources created by that installation and restores supported AI settings.
 - Public Discord guild-template import through the documented Discord API. Import accepts direct `discord.new` links or Discord template codes, normalizes supported structure, excludes the implicit @everyone role, strips elevated role permissions, and reports unsupported channel types.
 - Community publishing workflow: creators submit private templates for review; the configured bot owner can inspect, approve or reject; only approved templates become public. Editing a pending template invalidates its previous submission.
+- Template version snapshots, changelog notes, history listing and restore-as-new-version are implemented. Existing templates are seeded with their current version during database initialization.
 - Template Studio includes direct Discord-template import and submission controls. Owner dashboard includes the review queue.
 
 ## Frontend control policy
@@ -42,7 +43,7 @@ A website build passing does not prove Discord OAuth, session cookies, or bot AP
 
 - Xenon and DiscordTemplates.me gallery pages are not scraped and no undocumented external APIs are used. Users must paste the direct Discord template link exposed by a gallery.
 - The native importer preserves only AshenAI-supported Discord structure. Unsupported channel types and some channel permission settings are not imported.
-- Template version snapshots/changelogs, remix/restore, favorites, ratings and reports are not implemented yet.
+- Remix/duplicate attribution and creator-facing update notifications, favorites, ratings and reports are not implemented yet.
 - AI suggestions currently return a validated replacement draft for user review; fine-grained per-change accept/reject is still pending.
 - Live Discord OAuth, real-server deployment/rollback and provider routing must be verified against the production bot after it is updated.
 
