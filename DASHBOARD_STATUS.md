@@ -58,9 +58,9 @@ A website build passing does not prove Discord OAuth, session cookies, or bot AP
 
 - Cloudflare Pages project `ashenai-website` deploys from `main`; build command is `python3 scripts/check_site.py`.
 - Wispbyte server `Ashenai` pulls `resheeruu/AshenAI` `main` and restarts the bot on deploy. This implementation has been committed to GitHub but has not been deployed to Wispbyte from this task.
-- Backend Python/TypeScript test workflows and Docker image build-and-push succeeded for the current `main` checkpoint (`65b22db01a066740e54d8724ad5e44d725a4f1d7`; latest backend code change `df2820f54d1ebbba1456b4c4bf071915f17fb678`).
-- Website validation and Pages deployment succeeded for the latest UI commit `de547f1555fbc70878d5bb13903b670216b27706`; the current documentation refresh is also being validated and deployed.
-- The website is deployed, but the bot runtime has not been restarted on Wispbyte by this task. A successful GitHub Docker image push does not update the running Wispbyte container.
+- Backend `main` is currently `b1aafab870e306794e2c39d964095a0fc367a75c`. The latest Tests workflow passed on that exact commit: https://github.com/resheeruu/AshenAI/actions/runs/49849577902. The Docker build/push workflow also passed on that exact commit: https://github.com/resheeruu/AshenAI/actions/runs/49849578132.
+- Website validation and Pages deployment succeeded for current `main` commit `bb0eee0dfd1dfaeb99f9a48d72ce7768fa5c1559`: checks https://github.com/resheeruu/ashenai-website/actions/runs/49849429049 and deployment https://github.com/resheeruu/ashenai-website/actions/runs/49849429048.
+- The website is deployed, but the bot runtime has not been restarted on Wispbyte by this task. A successful GitHub Docker image push does not update the running Wispbyte container. The available connected tools in this session do not include Wispbyte management, so no host restart or environment changes were performed.
 - The gateway currently uses a Cloudflare Quick Tunnel. Cloudflare Quick Tunnel URLs are temporary and can be rate-limited. The bot backs off after rate-limit errors, but this is a mitigation, not a permanent tunnel.
 - A persistent named Cloudflare Tunnel requires a domain/zone in the Cloudflare account and a managed tunnel credential. Do not claim that a named tunnel is configured unless it is verified.
 
