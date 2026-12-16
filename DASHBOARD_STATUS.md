@@ -5,13 +5,13 @@ Production dashboard: https://ashenai-website.pages.dev/dashboard/
 ## Latest source and infrastructure reconciliation — 2026-12-17
 
 - Current backend `main`: `b2996c2799904bc2756ff9eba7d189c2d88e5f07`.
-- The last recorded Wispbyte live bot commit is `b2996c2799904bc2756ff9eba7d189c2d88e5f07`, which is 11 commits behind current backend `main`. The recorded live bot/relay health checks succeeded on that older commit; the latest source changes have not yet been proven on the live Wispbyte runtime.
-- Latest completed website validation/deployment checkpoint: `c94f9e3da79d02be1307e26db00d78fb86a6766e`; website checks and Pages deployment passed: checks https://github.com/resheeruu/ashenai-website/actions/runs/49853559556, deployment https://github.com/resheeruu/ashenai-website/actions/runs/49853559778.
+- Wispbyte's latest successful production deploy is `b2996c2799904bc2756ff9eba7d189c2d88e5f07`, matching current backend `main`. The live startup log confirms the bot is online, the dashboard relay is connected, and the voice dependencies are installed.
+- Latest website status-document deployment: `d686b4e6210b4f1793e54dcf24bc1a885de792a3`; Cloudflare Pages production deployment succeeded.
 - Cloudflare OAuth Worker `ashenai` is deployed and has D1/KV bindings. Its D1 schema was queried and includes `users`, `user_keys`, and `oauth_tickets`.
 - The live secret inventory for Worker `ashenai` is empty. This is the separate OpenRouter OAuth/PKCE Worker, not the Discord dashboard login flow. The bot `.env` also has no `OAUTH_SECRET`. OpenRouter OAuth is therefore not ready: configure `OAUTH_SECRET` on both the bot and Worker with the same random 32-byte base64 value, `MASTER_KEY_B64` on the Worker with the exact existing bot `MASTER_KEY` (do not rotate it), and `GATEWAY_AUTH_SECRET` on the Worker with the exact bot-side value before relying on this optional flow.
 - The dashboard proxy Worker `ashenai-dashboard-api-proxy` has its `DASHBOARD_RELAY` Durable Object binding and `TUNNEL_UPDATE_SECRET` secret binding. Its current bot-side transport is the authenticated outbound WebSocket relay; Quick Tunnel is not part of the active design.
 - Bifrost source integration, pinned Compose deployment, and separate runtime/dashboard virtual-key handling are committed. Bifrost has not yet been hosted or enabled in Wispbyte; do not enable `BIFROST_URL` until the separate service and both virtual keys are verified.
-- Backend Tests and Docker build/push both passed on backend checkpoint `2da43918bf361e74f21426ae42a7891367fa61a0`: https://github.com/resheeruu/AshenAI/actions/runs/49853055755 and https://github.com/resheeruu/AshenAI/actions/runs/49853056639. Current backend `main` includes an additional Worker-secret deployment preflight and documentation update; its latest CI runs are pending/in progress: tests https://github.com/resheeruu/AshenAI/actions/runs/49853485518, Docker build https://github.com/resheeruu/AshenAI/actions/runs/49853489707.
+- Backend Tests and Docker build/push both passed on latest bot commit `b2996c2799904bc2756ff9eba7d189c2d88e5f07` (workflow runs 49934735617 and 49934735632).
 
 ## Production checkpoint
 
