@@ -247,6 +247,7 @@
       footer p {
         margin: 10px 0 0;
       }
+    .page-nav{display:flex;align-items:center;gap:14px;flex-wrap:wrap}.page-nav a{color:var(--muted);text-decoration:none;font-size:.9rem}.page-nav a:hover{color:var(--acc)}
     </style>
   </head>
   <body>
@@ -270,10 +271,9 @@
       <div class="status-banner">
         <div class="status-dot" style="background: var(--warn)"></div>
         <div class="status-text">
-          <h2>Pre-release: not yet open to the public</h2>
+          <h2>Website available · dashboard API reconnecting</h2>
           <p>
-            The bot passes its automated tests but has not been connected to a
-            live Discord server yet.
+            The public site and unified dashboard interface are deployed. Authenticated dashboard actions depend on the bot API gateway, which is being reconnected to a stable origin.
           </p>
         </div>
       </div>
@@ -284,14 +284,14 @@
           <span class="service-name">Discord bot</span>
           <div class="service-status">
             <span class="dot dot-degraded"></span>
-            Testing — no live bot token yet
+            Running on the hosted bot service
           </div>
         </div>
         <div class="service-item">
           <span class="service-name">AI gateway (Bifrost)</span>
           <div class="service-status">
             <span class="dot dot-degraded"></span>
-            Optional — unverified on Android/Termux
+            Provider availability depends on the selected AI service
           </div>
         </div>
         <div class="service-item">
@@ -305,25 +305,23 @@
           <span class="service-name">Web dashboard</span>
           <div class="service-status">
             <span class="dot dot-outage"></span>
-            Designed, not built
+            Interface deployed · API connection pending
           </div>
         </div>
       </div>
 
       <h2>Uptime</h2>
       <p>
-        No uptime history yet — tracking starts when the bot opens to the
-        public. Nothing is shown here until there is real data behind it.
+        No verified uptime history is published yet. Uptime will be shown only after continuous monitoring is configured.
       </p>
 
       <h2>Incidents</h2>
       <div class="incident">
         <div class="incident-header">
-          <span class="incident-title">No incidents yet</span>
+          <span class="incident-title">Dashboard API gateway connectivity</span>
         </div>
         <div class="incident-desc">
-          The service has not launched, so there is nothing to report. Issues
-          found during testing are tracked in
+          The dashboard interface is available, but live account and management actions may fail until the API origin is stable. Updates are tracked in
           <a
             href="https://github.com/resheeruu/AshenAI/issues"
             target="_blank"
