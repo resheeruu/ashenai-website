@@ -50,3 +50,20 @@ Cloudflare Pages serves the dashboard and same-origin proxy routes. Cloudflare
 Workers provides the stable public gateway. Wispbyte runs the Discord bot, API,
 SQLite database, and Quick Tunnel process. The temporary Quick Tunnel hostname
 is never exposed to browser code or used as the OAuth redirect.
+
+
+## Community Builder and BYOK implementation status (2026-12-16)
+
+Implemented in source, pending live integration verification:
+
+- Private template CRUD with strict schema validation and additive SQLite storage.
+- Template Marketplace and Template Studio pages for private drafts.
+- OAuth `guilds` scope, encrypted short-lived access-token storage, live Discord guild lookup, Manage Server/Administrator filtering, and bot-installed guild filtering.
+- My Servers page backed by the live guild endpoint.
+- Personal provider add/test/save and delete endpoints with AES-GCM encrypted storage.
+- Dashboard provider tests use a separate runtime and require `DASHBOARD_BIFROST_VIRTUAL_KEY` when Bifrost is enabled; no global Discord key fallback.
+- Cloudflare Pages proxy now forwards PUT and DELETE as required by template updates/deletes.
+
+Not yet implemented: public marketplace publishing/reviews/moderation, Xenon/DiscordTemplates import adapters, AI suggestions/Playground, per-server provider binding, complete server settings writes, preview-first Discord reconciliation/snapshots/rollback, and full end-to-end live Discord verification.
+
+The dashboard requires users to re-authorize Discord after the new `guilds` scope is introduced. Do not treat the source changes as live production deployment until the bot and Pages deployment have been released and verified.
