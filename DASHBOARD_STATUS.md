@@ -11,7 +11,7 @@ Production dashboard: https://ashenai-website.pages.dev/dashboard/
 - The live secret inventory for Worker `ashenai` was empty during the 17 December inspection. This is the separate OpenRouter OAuth/PKCE Worker, not the Discord dashboard login flow. Configure `OAUTH_SECRET`, `MASTER_KEY_B64`, and `GATEWAY_AUTH_SECRET` before relying on OpenRouter OAuth.
 - The dashboard proxy Worker `ashenai-dashboard-api-proxy` has its `DASHBOARD_RELAY` Durable Object binding and `TUNNEL_UPDATE_SECRET` secret binding. Its current bot-side transport is the authenticated outbound WebSocket relay; Quick Tunnel is not part of the active design.
 - Bifrost source integration, pinned Compose deployment, and separate runtime/dashboard virtual-key handling are committed. Bifrost has not yet been hosted or enabled in Wispbyte; do not enable `BIFROST_URL` until the separate service and both virtual keys are verified.
-- Backend Tests passed on the current backend `main` commit (`2da43918bf361e74f21426ae42a7891367fa61a0`): https://github.com/resheeruu/AshenAI/actions/runs/49853055755. The Docker build/push workflow for that exact commit was still running at the time of this status update: https://github.com/resheeruu/AshenAI/actions/runs/49853056639.
+- Backend Tests passed on the current backend `main` commit (`2da43918bf361e74f21426ae42a7891367fa61a0`): https://github.com/resheeruu/AshenAI/actions/runs/49853055755. The Docker build/push workflow also passed on that exact commit: https://github.com/resheeruu/AshenAI/actions/runs/49853056639.
 
 ## Production checkpoint
 
