@@ -16,7 +16,7 @@ Production website: https://ashenai-website.pages.dev/dashboard/
 - Account identity and usage overview; saved provider metadata is returned without exposing secrets.
 - Personal provider credentials: server-side connection test, AES-GCM encrypted storage, masked metadata, and revoke.
 - Manageable Discord server discovery with current permission and bot-installation checks.
-- Supported server configuration read/write with fresh Discord permission checks.
+- Supported server configuration read/write with fresh Discord permission checks, including per-channel AI persona editing restricted to text channels in the selected guild.
 - Private template CRUD with strict schema validation and owner isolation.
 - Personal-key-only Playground and AI template suggestions, with schema validation and explicit review.
 - Read-only installation preview; confirmed installation creates only missing supported roles, categories, text channels and voice channels.
