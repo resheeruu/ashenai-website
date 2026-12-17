@@ -287,17 +287,48 @@
       }
     }
   }).catch((error) => {
-    if (error.status === 401) {
-      lockPreviewControls();
-      status.textContent = "Sign in with Discord to load live account data. This preview is read-only.";
+    lockPreviewControls();
+    const signedOut = error.status === 401;
+    status.textContent = signedOut
+      ? "Sign in with Discord to load live account data. This preview is read-only."
+      : "The dashboard API could not be reached. Live data is unavailable and this preview is read-only.";
+    const dataStatus = document.querySelector("#data-status");
+    if (dataStatus) {
+      dataStatus.textContent = signedOut ? "Sign-in required" : "API unavailable";
+      dataStatus.className = signedOut ? "badge badge-warn" : "badge badge-error";
+    }
+    const provider = document.querySelector("#active-provider");
+    if (provider) provider.textContent = signedOut ? "Sign in to view your provider" : "Provider status unavailable";
+    const setup = document.querySelector("#setup-title");
+    if (setup) setup.textContent = signedOut ? "Connect your Discord account" : "Dashboard connection unavailable";
+    const setupDetail = document.querySelector(".content > .card .card-header + div > div:last-child > div:last-child");
+    if (setupDetail) setupDetail.textContent = signedOut
+      ? "Sign in with Discord to view your saved provider and model."
+      : "The API could not be reached. Please reload and try again.";
+    document.querySelectorAll(".stats-grid .stat-card").forEach((card) => {
+      const value = card.querySelector(".stat-value");
+      const sub = card.querySelector(".stat-sub");
+      if (value) value.textContent = "—";
+      if (sub) sub.textContent = signedOut ? "Available after Discord sign-in" : "Temporarily unavailable";
+      const fill = card.querySelector(".progress-fill");
+      if (fill) fill.style.width = "0%";
+    });
+    const tbody = document.querySelector(".table tbody");
+    if (tbody) {
+      tbody.replaceChildren();
+      const row = document.createElement("tr");
+      const cell = document.createElement("td");
+      cell.colSpan = 4;
+      cell.textContent = signedOut ? "Sign in to view your saved provider connections." : "Provider information is temporarily unavailable.";
+      row.append(cell);
+      tbody.append(row);
+    }
+    if (signedOut) {
       const login = document.createElement("a");
       login.className = "btn";
       login.href = apiBase + "/auth/discord";
       login.textContent = "Continue with Discord";
       actions.append(login);
-    } else {
-      lockPreviewControls();
-      status.textContent = "The dashboard API could not be reached. Live data is unavailable and this preview is read-only.";
     }
   });
 })();
