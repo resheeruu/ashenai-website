@@ -1,13 +1,15 @@
-## Current source checkpoint — 2026-12-17 00:55 UTC
+## Current source checkpoint — 2026-12-17 01:09 UTC
 
-This section supersedes the older bot deployment hash and voice/image verification claims below.
+This section supersedes older bot deployment hashes and source-only media readiness claims below.
 
-- Bot source branch: `resheeruu/AshenAI` `main`, current HEAD `c02f7ce0ebddd67a1c9623519e4be1138273e6c2`.
-- Bot CI for that exact commit: Tests passed (454 tests); Docker build/push passed. [Tests](https://github.com/resheeruu/AshenAI/actions/runs/49944615878) · [Docker](https://github.com/resheeruu/AshenAI/actions/runs/49944615804).
-- The bot commit includes the current Deepgram request correction: fixed Great Sage model `aura-2-zeus-en`, MP3 provider defaults, speed `0.90`, and clearer provider error diagnostics. This is source/CI evidence only; it does not establish that the Wispbyte process is running this commit or that live TTS succeeds.
-- Website source branch: `resheeruu/ashenai-website` `main`, current HEAD `d54cec9f8852ce248e31049619d970c4b877f8d5`. Website checks and deployment workflows both passed for this exact commit. [Checks](https://github.com/resheeruu/ashenai-website/actions/runs/49944256735) · [Deployment](https://github.com/resheeruu/ashenai-website/actions/runs/49944256795).
-- Wispbyte live commit and current process status are **not yet re-verified**. The Wispbyte management connection reported its daily free-server AI tool-call limit; do not infer that the latest bot source is deployed.
-- Live Deepgram speech generation, audible Discord playback, Cloudflare image generation, and signed-in OpenRouter OAuth acceptance remain user-triggered production checks.
+- Bot source branch: `resheeruu/AshenAI` `main`, current HEAD `dc3359728c07b297fef2c1c34d63c6bfa44f9846`.
+- Bot CI for that exact commit: Python unit tests and TypeScript typecheck/Worker tests passed. [Tests](https://github.com/resheeruu/AshenAI/actions/runs/49947887738).
+- Docker image build/push for that exact commit is still running at the time of this checkpoint: [Docker workflow](https://github.com/resheeruu/AshenAI/actions/runs/49947887744). Do not claim the image is published until this run succeeds.
+- The bot source includes fixed Deepgram Aura-2 Zeus Great Sage speech at speed `0.90`, personal encrypted media credentials, owner-only encrypted shared image/voice defaults in `/setup`, and per-user caps for shared media credentials. Tests pass; provider generation and audible Discord playback still need live verification.
+- The OpenRouter Worker source now documents and expects a dedicated Worker-only `MASTER_KEY_B64`, separate from the bot's local `MASTER_KEY`. Verify that the live Worker secret inventory matches this before any manual Worker deployment.
+- Website source branch: `resheeruu/ashenai-website` `main`, current HEAD `d54cec9f8852ce248e31049619d970c4b877f8d5`. Website checks and Pages deployment passed for this commit. [Checks](https://github.com/resheeruu/ashenai-website/actions/runs/49944256735) · [Deployment](https://github.com/resheeruu/ashenai-website/actions/runs/49944256795).
+- Wispbyte live commit and current process status are **not verified** in this pass. Do not infer that the latest bot source is running.
+- Live Deepgram speech generation, Cloudflare/Zhipu image generation, audible Discord playback, signed-in dashboard acceptance, and a real OpenRouter OAuth callback remain production acceptance checks.
 
 # AshenAI Dashboard status
 
