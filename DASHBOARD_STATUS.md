@@ -1,3 +1,14 @@
+## Current source checkpoint — 2026-12-17 00:55 UTC
+
+This section supersedes the older bot deployment hash and voice/image verification claims below.
+
+- Bot source branch: `resheeruu/AshenAI` `main`, current HEAD `c02f7ce0ebddd67a1c9623519e4be1138273e6c2`.
+- Bot CI for that exact commit: Tests passed (454 tests); Docker build/push passed. [Tests](https://github.com/resheeruu/AshenAI/actions/runs/49944615878) · [Docker](https://github.com/resheeruu/AshenAI/actions/runs/49944615804).
+- The bot commit includes the current Deepgram request correction: fixed Great Sage model `aura-2-zeus-en`, MP3 provider defaults, speed `0.90`, and clearer provider error diagnostics. This is source/CI evidence only; it does not establish that the Wispbyte process is running this commit or that live TTS succeeds.
+- Website source branch: `resheeruu/ashenai-website` `main`, current HEAD `d54cec9f8852ce248e31049619d970c4b877f8d5`. Website checks and deployment workflows both passed for this exact commit. [Checks](https://github.com/resheeruu/ashenai-website/actions/runs/49944256735) · [Deployment](https://github.com/resheeruu/ashenai-website/actions/runs/49944256795).
+- Wispbyte live commit and current process status are **not yet re-verified**. The Wispbyte management connection reported its daily free-server AI tool-call limit; do not infer that the latest bot source is deployed.
+- Live Deepgram speech generation, audible Discord playback, Cloudflare image generation, and signed-in OpenRouter OAuth acceptance remain user-triggered production checks.
+
 # AshenAI Dashboard status
 
 Production dashboard: https://ashenai-website.pages.dev/dashboard/
