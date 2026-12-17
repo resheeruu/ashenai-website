@@ -7,9 +7,9 @@
   const routes = [
     ["Home", "/", path === "" || path === "/"],
     ["Commands", "/commands.html", path === "/commands" || path === "/commands.html"],
-    ["Guides", "/guides/", path.indexOf("/guides/") === 0],
+    ["Guides", "/guides/", path === "/guides" || path.indexOf("/guides/") === 0],
     ["Status", "/status.html", path === "/status" || path === "/status.html"],
-    ["Dashboard", "/dashboard/", path.indexOf("/dashboard/") === 0]
+    ["Dashboard", "/dashboard/", path === "/dashboard" || path.indexOf("/dashboard/") === 0]
   ];
   const oldHeader = document.querySelector("body > header, body > nav");
   const header = document.createElement("header");
