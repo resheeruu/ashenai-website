@@ -4,7 +4,9 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Status - AshenAI</title>
-    <meta name="description" content="AshenAI service status and uptime." />
+    <meta name="description" content="Live AshenAI service health and readiness." />
+    <link rel="canonical" href="https://ashenai.freesrv.com/status.html" />
+    <meta property="og:url" content="https://ashenai.freesrv.com/status.html" />
     <meta property="og:type" content="website" />
     <meta
       property="og:image"
@@ -265,8 +267,7 @@
     <div class="container">
       <h1>Status</h1>
       <p>
-        What is running today and what is not. This page is updated by hand, so
-        it never claims more than is true.
+        Live checks from the same AshenAI server that serves this website. A failed check is shown as unverified, not automatically treated as an outage.
       </p>
 
       <div class="status-banner">
@@ -274,7 +275,7 @@
         <div class="status-text">
           <h2 id="overall-title">Checking live service status…</h2>
           <p>
-            Live service health is checked from this page. Account-specific dashboard features still require Discord sign-in.
+            Checks refresh automatically. The dashboard's private account features require Discord sign-in.
           </p>
         </div>
       </div>
@@ -310,10 +311,11 @@
           </div>
         </div>
       </div>
+      <p id="last-checked" class="incident-time" aria-live="polite">Waiting for the first live check…</p>
 
       <h2>Uptime</h2>
       <p>
-        No verified uptime history is published yet. Uptime will be shown only after continuous monitoring is configured.
+        Current health is checked live. Historical uptime percentages are not published because continuous monitoring history is not yet available.
       </p>
 
       <h2>Incidents</h2>
@@ -321,7 +323,7 @@
         <div class="incident-header">
           <span class="incident-title">No active incident is currently published</span>
         </div>
-        <div class="incident-desc">This page checks current API health when opened. Historical uptime and incident monitoring are not yet available, so no uptime percentage is claimed.</div>
+        <div class="incident-desc">This page checks current health when opened and refreshes every minute. Historical uptime and incident monitoring are not yet available, so no uptime percentage is claimed.</div>
       </div>
 
       <p style="margin-top: 40px; font-size: 0.9rem">
@@ -344,44 +346,65 @@
   <script src="/site-shell.js" defer></script>
 <script>
 (() => {
+  "use strict";
   const set = (id, state, label) => {
-    const dot = document.getElementById(id + '-dot');
-    const text = document.getElementById(id + '-status');
-    if (dot) dot.className = 'dot ' + (state === 'ok' ? 'dot-operational' : state === 'bad' ? 'dot-outage' : 'dot-degraded');
+    const dot = document.getElementById(id + "-dot");
+    const text = document.getElementById(id + "-status");
+    if (dot) {
+      dot.className = "dot " + (state === "ok" ? "dot-operational" : state === "bad" ? "dot-outage" : "dot-degraded");
+      dot.setAttribute("aria-label", state === "ok" ? "Operational" : state === "bad" ? "Unavailable" : "Unverified");
+    }
     if (text) text.textContent = label;
   };
+  const stamp = (message) => {
+    const node = document.getElementById("last-checked");
+    if (node) node.textContent = message + " · " + new Date().toLocaleTimeString();
+  };
+  let checking = false;
   const load = async () => {
+    if (checking) return;
+    checking = true;
+    const controller = new AbortController();
+    const timeout = window.setTimeout(() => controller.abort(), 8000);
     try {
       const [healthResponse, readyResponse] = await Promise.all([
-        fetch('/healthz', { cache: 'no-store' }),
-        fetch('/readyz', { cache: 'no-store' })
+        fetch("/healthz", { cache: "no-store", signal: controller.signal }),
+        fetch("/readyz", { cache: "no-store", signal: controller.signal })
       ]);
       const health = healthResponse.ok ? await healthResponse.json() : null;
       const ready = readyResponse.ok;
-      set('website', 'ok', 'Operational — this page loaded');
+      set("website", "ok", "Operational — this page loaded");
       if (!health) {
-        set('bot', 'unknown', 'Health check unavailable');
-        set('gateway', 'unknown', 'Health check unavailable');
-        set('dashboard', 'unknown', 'API health unavailable');
-        document.getElementById('overall-title').textContent = 'Service status could not be verified';
-        document.getElementById('overall-dot').style.background = 'var(--warn)';
+        set("bot", "unknown", "Health check could not be verified");
+        set("gateway", "unknown", "Health check could not be verified");
+        set("dashboard", "unknown", "API health could not be verified");
+        document.getElementById("overall-title").textContent = "Live service status is unverified";
+        document.getElementById("overall-dot").style.background = "var(--warn)";
+        stamp("Health endpoint unavailable; this does not by itself prove the bot is offline");
         return;
       }
       const botReady = health.bot_ready === true;
       const gatewayReady = health.gateway_ready === true;
-      set('bot', botReady ? 'ok' : 'unknown', botReady ? 'Connected and ready' : 'Starting or disconnected');
-      set('gateway', gatewayReady ? 'ok' : 'bad', gatewayReady ? 'Ready' : 'Not ready');
-      set('dashboard', ready ? 'ok' : 'unknown', ready ? 'API and bot are ready' : 'API is responding; bot is not fully ready');
-      const healthy = ready && botReady && gatewayReady;
-      document.getElementById('overall-title').textContent = healthy ? 'All monitored services operational' : 'Some services are starting or unavailable';
-      document.getElementById('overall-dot').style.background = healthy ? 'var(--ok)' : 'var(--warn)';
+      set("bot", botReady ? "ok" : "unknown", botReady ? "Connected and ready" : "Not ready yet");
+      set("gateway", gatewayReady ? "ok" : "unknown", gatewayReady ? "Ready" : "Not ready yet");
+      set("dashboard", ready ? "ok" : "unknown", ready ? "API and bot are ready" : "API responding; readiness is not confirmed");
+      const healthy = healthResponse.ok && ready && botReady && gatewayReady;
+      document.getElementById("overall-title").textContent = healthy
+        ? "All monitored services operational"
+        : "Service is responding; some readiness checks are incomplete";
+      document.getElementById("overall-dot").style.background = healthy ? "var(--ok)" : "var(--warn)";
+      stamp(healthy ? "All checks passed" : "Live checks completed with an unverified or not-ready service");
     } catch (_) {
-      set('website', 'ok', 'Page loaded');
-      set('bot', 'unknown', 'Could not check');
-      set('gateway', 'unknown', 'Could not check');
-      set('dashboard', 'unknown', 'Could not check');
-      document.getElementById('overall-title').textContent = 'Live status check unavailable';
-      document.getElementById('overall-dot').style.background = 'var(--warn)';
+      set("website", "ok", "Operational — this page loaded");
+      set("bot", "unknown", "Could not verify");
+      set("gateway", "unknown", "Could not verify");
+      set("dashboard", "unknown", "Could not verify");
+      document.getElementById("overall-title").textContent = "Live service status is unverified";
+      document.getElementById("overall-dot").style.background = "var(--warn)";
+      stamp("Health check timed out or could not be reached; not an automatic outage declaration");
+    } finally {
+      window.clearTimeout(timeout);
+      checking = false;
     }
   };
   load();

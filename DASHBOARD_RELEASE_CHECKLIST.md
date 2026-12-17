@@ -1,48 +1,57 @@
-## Latest source checkpoint — 17 December 2026
+# AshenAI website and dashboard release checklist
 
-The website source checkpoint is `1e40ec2b8bd71fb827c6ce8a9bfe32732604aa13` on `main`; website checks and Pages deployment passed. [Checks](https://github.com/resheeruu/ashenai-website/actions/runs/49948406322) · [Deployment](https://github.com/resheeruu/ashenai-website/actions/runs/49948406313).
+Last reviewed: 18 December 2026.
 
-The functional bot media release is `dc3359728c07b297fef2c1c34d63c6bfa44f9846`, with latest release snapshot `5be32db705506959a96cc4ec65968f3edb14508a`. Python tests (459) and TypeScript Worker tests/typecheck (24) passed. [Tests](https://github.com/resheeruu/AshenAI/actions/runs/49948389348). Docker build/push passed. [Docker](https://github.com/resheeruu/AshenAI/actions/runs/49948389262).
+## Production topology
+- [ ] Production remains on one Wispbyte host.
+- [ ] Bot, aiohttp API, OAuth callback, dashboard API and static site share `https://ashenai.freesrv.com`.
+- [ ] No separate Pages Function, Worker relay, Bifrost service, API proxy or second database is required.
+- [ ] Website commit is pinned in AshenAI `core/site_runtime.py`.
+- [ ] Existing SQLite data remains on the persistent `/data` volume.
+- [ ] Existing secrets and environment values are preserved.
 
-**Important:** Wispbyte's currently running commit has not been confirmed against this bot release. Do not mark bot deployment, Deepgram TTS, image generation, or the signed-in dashboard as production-accepted until live checks are completed.
+## Public smoke checks
+- [ ] Homepage loads.
+- [ ] Commands reference matches implemented bot commands.
+- [ ] Provider guide index and every linked guide load.
+- [ ] Privacy and Terms describe BYOK and shared starter processing accurately.
+- [ ] Dashboard shell loads and signed-out state is clear.
+- [ ] Status page health agrees with `/healthz` and `/readyz`.
+- [ ] `/api/v1` returns API metadata.
+- [ ] No local page or asset links are broken.
+- [ ] Mobile navigation, keyboard focus and reduced-motion behavior remain usable.
 
-## Website/dashboard feature status
+## Authenticated acceptance — owner-controlled session required
+- [ ] Discord OAuth start, callback, state validation and session persistence work.
+- [ ] Protected APIs return 401 without a session.
+- [ ] Account identity renders after sign-in and remains after refresh.
+- [ ] Personal provider add/test/remove works with a safe test credential.
+- [ ] Server discovery and permission checks return only manageable bot-installed guilds.
+- [ ] A supported server setting can be read, updated and reloaded.
+- [ ] Template create/edit/submit/review/publish works.
+- [ ] Template install preview/apply/history/rollback works in a test guild.
+- [ ] Logout invalidates the session and protected APIs return 401.
 
-### Implemented in the website and backend
-- Responsive static website and Cloudflare Pages dashboard.
-- Discord OAuth sign-in and server-side session flow.
-- Account overview and manageable server list.
-- Personal provider management: add/test/remove; OpenRouter OAuth connect; manual API key option.
-- Dashboard AI provider isolation: personal credentials only, no global Discord key fallback.
-- Server settings, per-channel personas and prompt presets.
-- Template marketplace, private template CRUD, submissions/review, versions, favorites, ratings/reviews, reports and creator inbox.
-- Template Studio with safe preview-first import/apply, installation history and rollback.
-- Authenticated API access through Pages Functions, dashboard Worker, Durable Object relay and bot loopback API.
-- Static asset/HTML checks and deployment CI.
+## Bot and media acceptance
+- [ ] `/setup` can configure and test a personal provider key.
+- [ ] `/imagine` returns a valid image attachment using a configured image provider.
+- [ ] `/speak` returns playable audio in the Great Sage voice.
+- [ ] Voice is audible and intelligible in Discord playback.
+- [ ] Media credentials remain encrypted and are not exposed in responses or logs.
 
-### Explicitly unavailable (do not present as live features)
-- Historical usage charts and provider performance insights: usage history is not collected yet.
-- Legacy model/personality/character/privacy mockups that do not have implemented APIs.
-- Native search/index integration for external Xenon and DiscordTemplates.me galleries; users browse their galleries and import an individual template URL/code.
+## Honest limitations
+- Historical usage charts and provider-performance history are not collected; do not display fabricated history.
+- A public page load does not prove OAuth or authenticated workflows.
+- A passing local-link checker does not test JavaScript runtime behavior, external providers, Discord interactions or OAuth.
+- Do not claim a feature is live until its corresponding end-to-end acceptance has passed.
 
-## Final acceptance gates
+## Safe release sequence
+1. Run `python3 scripts/check_site.py`.
+2. Merge the website commit.
+3. Pin that commit in AshenAI `core/site_runtime.py` and merge the bot change.
+4. Verify the Wispbyte deploy commit.
+5. If a free server is off, its owner starts it from the Wispbyte panel; do not attempt an automated restart.
+6. Recheck public routes and health endpoints.
+7. Perform authenticated tests only with explicit owner-controlled access and safe data.
 
-These require an owner-controlled, signed-in browser session or real Discord interaction; automated unauthenticated checks cannot prove them:
-
-1. Sign in with Discord and confirm account identity and session persist after refresh.
-2. Connect OpenRouter through OAuth from My AI Providers; authorize at OpenRouter and verify the connected status after returning to AshenAI.
-3. Confirm OpenRouter OAuth credential is persisted encrypted server-side and never appears in page source, browser storage, URL, or dashboard response payloads.
-4. Confirm manual OpenRouter API key save/test/remove still works as an alternative.
-5. Confirm server discovery only shows AshenAI-installed guilds where the signed-in user has current Manage Server/Administrator permission.
-6. Exercise a safe server-settings read/write and verify persistence.
-7. Exercise template create/edit/submit, owner review, publish, install preview/apply, installation history and rollback in a test guild.
-8. Confirm logout invalidates the session and protected APIs return 401.
-9. Run a real voice/image generation smoke test only with user-triggered actions and existing configured provider credentials; never invent test metrics or expose secrets.
-
-## Security notes
-
-- Never commit or paste Discord, OpenRouter, Worker, relay or encryption secrets.
-- Do not use a real paid provider key as a synthetic test credential.
-- Keep dashboard inference on user-owned credentials. AshenAI's global OpenRouter free routing is Discord-bot-only.
-- Bifrost is a separate service and must remain disabled until it is hosted, secured and both runtime/dashboard virtual keys are verified.
-- A successful website CI or Pages deployment proves that the static website was deployed; it does not by itself prove a signed-in end-to-end user journey.
+Never expose secrets, restart the server without approval, or modify the persistent database during a website release.
