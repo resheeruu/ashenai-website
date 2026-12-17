@@ -1,64 +1,58 @@
-# Deployment guide
+# Production deployment
 
-## Static hosting (recommended for the current repository)
+## One production host: Wispbyte
 
-The current site is plain static HTML. It does not need Node.js, a database, or environment variables. The build check is intentionally dependency-free.
+AshenAI production is hosted on one Wispbyte server. The Discord bot, aiohttp API, Discord OAuth callback, dashboard API, and static website are served by the same application and origin.
 
-### Cloudflare Pages
+- Public origin: `https://ashenai.freesrv.com`
+- Dashboard: `https://ashenai.freesrv.com/dashboard/`
+- Discord OAuth callback: `https://ashenai.freesrv.com/auth/discord/callback`
+- Liveness: `https://ashenai.freesrv.com/healthz`
+- Readiness: `https://ashenai.freesrv.com/readyz`
 
-1. Create a Pages project and connect `resheeruu/ashenai-website`.
-2. Production branch: `main`.
-3. Build command: `python3 scripts/check_site.py`.
-4. Build output directory: `.`.
-5. Deploy. Add your custom domain in the Pages project when ready.
+Do not create a separate production website, Pages Function, Worker relay, API proxy, or database. The website repository is pulled as a static asset bundle by AshenAI at startup; the bot repository pins the exact website commit in `core/site_runtime.py`.
 
-Alternatively, from a local clone with Wrangler authenticated:
+## Required Wispbyte configuration
 
-```bash
-python3 scripts/check_site.py
-npx wrangler pages project create ashenai-website
-npx wrangler pages deploy . --project-name ashenai-website
-```
+Keep the existing environment values and secrets intact. The public-origin settings must all use the same official origin:
 
-### Netlify
+- `PUBLIC_BASE_URL=https://ashenai.freesrv.com`
+- `DASHBOARD_API_BASE_URL=https://ashenai.freesrv.com`
+- `DASHBOARD_WEB_ORIGIN=https://ashenai.freesrv.com`
+- `DASHBOARD_ORIGINS=https://ashenai.freesrv.com`
+- `DISCORD_OAUTH_REDIRECT_URI=https://ashenai.freesrv.com/auth/discord/callback`
 
-Import the repository. The committed `netlify.toml` sets the build check, publish directory and security headers. No environment variables are required.
+The Discord Developer Portal OAuth redirect must exactly match the callback above. The application must bind to `0.0.0.0` on Wispbyte's allocated primary port. Do not expose secret values in logs or documentation.
 
-### Vercel
+## Persistence and safety
 
-Import the repository with the root directory set to `.`. The committed `vercel.json` sets static output and security headers. No environment variables are required.
+- Keep the existing SQLite database on the configured persistent `/data` volume.
+- Keep website staging under the application directory; do not put generated website files on a read-only data mount.
+- Never delete, move, or recreate the database during a website deployment.
+- Preserve existing secrets and provider credentials.
+- Do not restart or stop the free server as part of a documentation or website-source change. The owner starts it from the Wispbyte panel when required.
 
-### Render
+## Website release workflow
 
-Create a Static Site from the repository. Render reads `render.yaml` automatically. No environment variables are required.
+1. Make and validate website changes in this repository.
+2. Run `python3 scripts/check_site.py` and fix every broken local reference.
+3. Merge the website change to `main`.
+4. Update `WEBSITE_COMMIT` and `SITE_MARKER` in AshenAI's `core/site_runtime.py` to the merged website commit.
+5. Merge the AshenAI pin update to `main`.
+6. Let Wispbyte's configured GitHub deployment install the AshenAI commit. On a free server that is off, deployment waits until the owner starts it in the panel.
+7. Verify the deployed commit and live routes. Do not claim a source change is live until Wispbyte has deployed it.
 
-### GitHub Pages
+## Live acceptance checklist
 
-The `.github/workflows/deploy-pages.yml` workflow builds and publishes the repository root on pushes to `main`. Enable GitHub Pages with **Settings → Pages → Build and deployment → Source → GitHub Actions**. The repository workflow cannot enable this account/repository setting by itself.
+- [ ] Homepage, commands, provider guides, privacy, terms and status load from the official origin.
+- [ ] `/guides/` serves its index page (not a directory listing or 403).
+- [ ] `/healthz` reports bot and gateway readiness.
+- [ ] `/readyz` returns ready only when the bot and gateway are ready.
+- [ ] Status page shows the same health state as those endpoints.
+- [ ] Dashboard shell loads and clearly asks signed-out users to authenticate.
+- [ ] Discord OAuth start and callback work end to end with an owner-controlled account.
+- [ ] Protected APIs reject unauthenticated requests.
+- [ ] Signed-in provider, server-settings and template workflows are tested safely.
+- [ ] No production data or secrets were changed during the release.
 
-### Docker or any container host
-
-```bash
-docker build -t ashenai-website .
-docker run --rm -p 8080:8080 ashenai-website
-```
-
-The container listens on port 8080, serves the site from Nginx, and exposes `/healthz` for platform health checks. Set the host's container port to 8080.
-
-## Domain and HTTPS
-
-Configure the custom domain and TLS at the hosting provider. Do not hard-code a domain into canonical URLs, OAuth callback URLs, or CORS until the final domain has been chosen. HTTPS and the correct public origin are required before enabling authenticated dashboard features.
-
-## Secrets
-
-The static website currently requires no secrets. Never add Discord bot tokens, provider API keys, OAuth client secrets, database credentials, or encryption keys to this repository or to frontend JavaScript. Add secrets only to the backend/Worker hosting provider's secret manager.
-
-## Release checks
-
-Before announcing a production release:
-
-1. Confirm the provider deployed the intended `main` commit.
-2. Open `/`, `/commands.html`, `/status.html`, `/privacy.html`, `/terms.html`, `/dashboard/`, and the provider guide pages.
-3. Verify mobile layout and all local links/assets.
-4. Check `/healthz` for the Docker deployment (static hosts may not expose this path).
-5. Confirm the dashboard is clearly labelled as a preview until its authenticated API integration is complete.
+Legacy static-host manifests in this repository are retained only as historical artifacts; they are not the AshenAI production deployment path.
