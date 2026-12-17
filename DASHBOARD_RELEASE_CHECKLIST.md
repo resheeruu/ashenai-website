@@ -1,10 +1,10 @@
 ## Latest source checkpoint — 17 December 2026
 
-The latest website source is `d54cec9f8852ce248e31049619d970c4b877f8d5` on `main`; website checks and the production deployment workflow passed for this commit. [Checks](https://github.com/resheeruu/ashenai-website/actions/runs/49944256735) · [Deployment](https://github.com/resheeruu/ashenai-website/actions/runs/49944256795).
+The latest website source is `d54cec9f8852ce248e31049619d970c4b877f8d5` on `main`; website checks and the Pages deployment workflow passed for this commit. [Checks](https://github.com/resheeruu/ashenai-website/actions/runs/49944256735) · [Deployment](https://github.com/resheeruu/ashenai-website/actions/runs/49944256795).
 
-The bot source is maintained separately in `resheeruu/AshenAI` and currently points to `c02f7ce0ebddd67a1c9623519e4be1138273e6c2`. Its tests and Docker build/push both passed. [Tests](https://github.com/resheeruu/AshenAI/actions/runs/49944615878) · [Docker](https://github.com/resheeruu/AshenAI/actions/runs/49944615804).
+The latest bot source checkpoint at this update is `dc3359728c07b297fef2c1c34d63c6bfa44f9846` on `resheeruu/AshenAI` `main`. Python unit tests and TypeScript typecheck/Worker tests passed. [Tests](https://github.com/resheeruu/AshenAI/actions/runs/49947887738). The Docker build/push workflow is still running: [Docker](https://github.com/resheeruu/AshenAI/actions/runs/49947887744).
 
-**Important:** Wispbyte's currently running commit has not been confirmed against this bot HEAD. Do not mark bot deployment, Deepgram TTS, or Cloudflare image generation as production-accepted until live checks are completed.
+**Important:** Wispbyte's currently running commit has not been confirmed against this bot HEAD. Do not mark bot deployment, Deepgram TTS, or image generation as production-accepted until live checks are completed.
 
 # AshenAI Dashboard — Production Release Checklist
 
