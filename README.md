@@ -12,7 +12,7 @@ Public website and dashboard source for [AshenAI](https://github.com/resheeruu/A
 - Health: https://ashenai.freesrv.com/healthz
 - Readiness: https://ashenai.freesrv.com/readyz
 
-This repository is the source for static public assets; it is **not** a separately hosted production application. Do not deploy a second website, API proxy, Worker relay, or database for production. Legacy hosting manifests and historical notes may remain in the repository for reference, but they are not the active deployment path.
+This repository is the source for static public assets; it is **not** a separately hosted production application. Do not deploy a second website, API proxy, Worker relay, or database for production. Legacy hosting manifests and historical notes may remain in the repository for reference, but they are not the active deployment path. The legacy Cloudflare Pages project is retained for reference, but automatic production and preview deployments are disabled; existing Pages deployments are not the production site.
 
 ## Run locally
 
