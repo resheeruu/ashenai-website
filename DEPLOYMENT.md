@@ -55,4 +55,4 @@ The Discord Developer Portal OAuth redirect must exactly match the callback abov
 - [ ] Signed-in provider, server-settings and template workflows are tested safely.
 - [ ] No production data or secrets were changed during the release.
 
-Legacy static-host manifests in this repository are retained only as historical artifacts; they are not the AshenAI production deployment path.
+Legacy static-host manifests in this repository are retained only as historical artifacts; they are not the AshenAI production deployment path. The legacy Cloudflare Pages project is retained for reference, but automatic production and preview deployments are disabled; existing Pages deployments are not the production site.
