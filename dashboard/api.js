@@ -7,6 +7,18 @@
   const main = document.querySelector(".main");
   if (!main) return;
 
+  // Preserve an explicit OpenRouter connection intent across the Discord OAuth
+  // round-trip. The marker contains no credentials and is only set by the user
+  // when they start the OpenRouter connection flow.
+  const connectIntentKey = "ashenai:connect-openrouter";
+  if (
+    sessionStorage.getItem(connectIntentKey) === "1" &&
+    (location.pathname === "/dashboard/" || location.pathname === "/dashboard/index.html")
+  ) {
+    window.location.replace("/dashboard/providers.html?connect=openrouter");
+    return;
+  }
+
   let csrfToken = "";
   const panel = document.createElement("section");
   panel.className = "card";
