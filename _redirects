@@ -1,6 +1,2 @@
-/dashboard /dashboard/index.html 200
-/commands /commands.html 200
-/status /status.html 200
-/privacy /privacy.html 200
-/terms /terms.html 200
-/guides /guides/index.html 200
+# Cloudflare Pages automatically serves clean URLs for matching .html files.
+# Do not add /path -> /path.html rules here: clean-URL normalization can loop.
