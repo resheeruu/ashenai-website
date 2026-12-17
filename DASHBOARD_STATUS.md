@@ -1,13 +1,13 @@
-## Current source checkpoint — 2026-12-17 01:09 UTC
+## Current source checkpoint — 2026-12-17 01:12 UTC
 
-This section supersedes older bot deployment hashes and source-only media readiness claims below.
+This section supersedes the historical deployment hashes and older readiness claims below.
 
-- Bot source branch: `resheeruu/AshenAI` `main`, current HEAD `dc3359728c07b297fef2c1c34d63c6bfa44f9846`.
-- Bot CI for that exact commit: Python unit tests and TypeScript typecheck/Worker tests passed. [Tests](https://github.com/resheeruu/AshenAI/actions/runs/49947887738).
-- Docker image build/push for that exact commit succeeded. [Docker workflow](https://github.com/resheeruu/AshenAI/actions/runs/49947887744).
+- Functional bot media release: `resheeruu/AshenAI` commit `dc3359728c07b297fef2c1c34d63c6bfa44f9846`; latest release/documentation snapshot: `5be32db705506959a96cc4ec65968f3edb14508a`.
+- Bot CI passed for the latest snapshot: **459 Python tests** and **24 TypeScript Worker tests/typecheck**. [Tests](https://github.com/resheeruu/AshenAI/actions/runs/49948389348).
+- Docker build/push passed for that snapshot. [Docker](https://github.com/resheeruu/AshenAI/actions/runs/49948389262). Immutable image: `xykel/ashenai:5be32db705506959a96cc4ec65968f3edb14508a`.
 - The bot source includes fixed Deepgram Aura-2 Zeus Great Sage speech at speed `0.90`, personal encrypted media credentials, owner-only encrypted shared image/voice defaults in `/setup`, and per-user caps for shared media credentials. Tests pass; provider generation and audible Discord playback still need live verification.
-- The OpenRouter Worker source now documents and expects a dedicated Worker-only `MASTER_KEY_B64`, separate from the bot's local `MASTER_KEY`. Verify that the live Worker secret inventory matches this before any manual Worker deployment.
-- Website source branch: `resheeruu/ashenai-website` `main`, current HEAD `d54cec9f8852ce248e31049619d970c4b877f8d5`. Website checks and Pages deployment passed for this commit. [Checks](https://github.com/resheeruu/ashenai-website/actions/runs/49944256735) · [Deployment](https://github.com/resheeruu/ashenai-website/actions/runs/49944256795).
+- The OpenRouter Worker source requires a dedicated Worker-only `MASTER_KEY_B64`, separate from the bot's local `MASTER_KEY`. Verify the live secret inventory before any manual Worker deployment.
+- Website `main` source: `1e40ec2b8bd71fb827c6ce8a9bfe32732604aa13`. Website checks and Pages deployment both passed. [Checks](https://github.com/resheeruu/ashenai-website/actions/runs/49948406322) · [Deployment](https://github.com/resheeruu/ashenai-website/actions/runs/49948406313).
 - Wispbyte live commit and current process status are **not verified** in this pass. Do not infer that the latest bot source is running.
 - Live Deepgram speech generation, Cloudflare/Zhipu image generation, audible Discord playback, signed-in dashboard acceptance, and a real OpenRouter OAuth callback remain production acceptance checks.
 
