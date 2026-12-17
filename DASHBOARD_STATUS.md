@@ -15,16 +15,16 @@ This section supersedes older bot deployment hashes and source-only media readin
 
 Production dashboard: https://ashenai-website.pages.dev/dashboard/
 
-## Latest source and infrastructure reconciliation — 2026-12-17
+## Historical infrastructure notes — superseded by the current source checkpoint above
 
-- Current backend `main`: `b2996c2799904bc2756ff9eba7d189c2d88e5f07`.
-- Wispbyte's latest successful production deploy is `b2996c2799904bc2756ff9eba7d189c2d88e5f07`, matching current backend `main`. The live startup log confirms the bot is online, the dashboard relay is connected, and the voice dependencies are installed.
+- An earlier checkpoint recorded backend `main` as `b2996c2799904bc2756ff9eba7d189c2d88e5f07`; this is superseded by the current source checkpoint above.
+- An earlier Wispbyte inspection reported a successful deploy of `b2996c2799904bc2756ff9eba7d189c2d88e5f07`. This is historical only; the currently running commit and process state must be re-checked before production sign-off.
 - Latest website status-document deployment: `d686b4e6210b4f1793e54dcf24bc1a885de792a3`; Cloudflare Pages production deployment succeeded.
 - Cloudflare OAuth Worker `ashenai` is deployed and has D1/KV bindings. Its D1 schema was queried and includes `users`, `user_keys`, and `oauth_tickets`.
-- The OpenRouter OAuth/PKCE Worker `ashenai` now has its three required secrets configured (`OAUTH_SECRET`, a dedicated Worker-only `MASTER_KEY_B64`, and `GATEWAY_AUTH_SECRET`), and its callback binding is `https://ashenai.master-russel159.workers.dev/oauth/callback`. The bot `.env` now has the matching gateway URL and `GATEWAY_AUTH_SECRET`. The Worker encryption key is intentionally separate from the bot's `MASTER_KEY`: only the Worker encrypts/decrypts its D1 credential records, then returns the decrypted OpenRouter key to the authenticated bot over the shared-secret channel. The bot dashboard keys endpoint now checks the OAuth gateway and includes a successfully connected OpenRouter OAuth account in the website's provider list; the Discord `/setup` picker verifies the persisted credential before showing Connected. Live end-to-end authorization and signed-in website rendering still need a real user OAuth callback after the bot deploy completes.
+- An earlier infrastructure inspection reported the OpenRouter OAuth/PKCE Worker secrets as configured. The current live secret inventory has not been re-checked. Source now explicitly requires a dedicated Worker-only `MASTER_KEY_B64`, separate from the bot's `MASTER_KEY`; verify the live secret names before any Worker deployment. The Worker returns decrypted OAuth credentials only to the authenticated bot over the shared-secret channel. Live end-to-end authorization and signed-in website rendering still need a real user OAuth callback.
 - The dashboard proxy Worker `ashenai-dashboard-api-proxy` has its `DASHBOARD_RELAY` Durable Object binding and `TUNNEL_UPDATE_SECRET` secret binding. Its current bot-side transport is the authenticated outbound WebSocket relay; Quick Tunnel is not part of the active design.
 - Bifrost source integration, pinned Compose deployment, and separate runtime/dashboard virtual-key handling are committed. Bifrost has not yet been hosted or enabled in Wispbyte; do not enable `BIFROST_URL` until the separate service and both virtual keys are verified.
-- Backend Tests and Docker build/push both passed on latest bot commit `b2996c2799904bc2756ff9eba7d189c2d88e5f07` (workflow runs 49934735617 and 49934735632).
+- An earlier bot checkpoint passed tests and Docker build/push on `b2996c2799904bc2756ff9eba7d189c2d88e5f07`; see the current source checkpoint above for the latest test evidence.
 
 ## Production checkpoint
 
