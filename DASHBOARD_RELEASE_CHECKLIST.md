@@ -1,24 +1,10 @@
 ## Latest source checkpoint — 17 December 2026
 
-The latest website source is `d54cec9f8852ce248e31049619d970c4b877f8d5` on `main`; website checks and the Pages deployment workflow passed for this commit. [Checks](https://github.com/resheeruu/ashenai-website/actions/runs/49944256735) · [Deployment](https://github.com/resheeruu/ashenai-website/actions/runs/49944256795).
+The website source checkpoint is `1e40ec2b8bd71fb827c6ce8a9bfe32732604aa13` on `main`; website checks and Pages deployment passed. [Checks](https://github.com/resheeruu/ashenai-website/actions/runs/49948406322) · [Deployment](https://github.com/resheeruu/ashenai-website/actions/runs/49948406313).
 
-The latest bot source checkpoint at this update is `dc3359728c07b297fef2c1c34d63c6bfa44f9846` on `resheeruu/AshenAI` `main`. Python unit tests and TypeScript typecheck/Worker tests passed. [Tests](https://github.com/resheeruu/AshenAI/actions/runs/49947887738). The Docker build/push workflow passed: [Docker](https://github.com/resheeruu/AshenAI/actions/runs/49947887744).
+The functional bot media release is `dc3359728c07b297fef2c1c34d63c6bfa44f9846`, with latest release snapshot `5be32db705506959a96cc4ec65968f3edb14508a`. Python tests (459) and TypeScript Worker tests/typecheck (24) passed. [Tests](https://github.com/resheeruu/AshenAI/actions/runs/49948389348). Docker build/push passed. [Docker](https://github.com/resheeruu/AshenAI/actions/runs/49948389262).
 
-**Important:** Wispbyte's currently running commit has not been confirmed against this bot HEAD. Do not mark bot deployment, Deepgram TTS, or image generation as production-accepted until live checks are completed.
-
-# AshenAI Dashboard — Production Release Checklist
-
-**Updated:** 17 December 2026  
-**Website repository:** `resheeruu/ashenai-website` (`main`)  
-**Production URL:** https://ashenai-website.pages.dev/dashboard/
-
-## Latest website release
-
-- Latest verified website commit: `219b860642b06eb17d1ba061c7bce556ae1bb77d`
-- Commit: `feat(dashboard): resume OpenRouter connect after Discord OAuth`
-- Website checks: [run 49942580416](https://github.com/resheeruu/ashenai-website/actions/runs/49942580416) — passed.
-- Cloudflare Pages deployment: [run 49942580445](https://github.com/resheeruu/ashenai-website/actions/runs/49942580445) — passed.
-- Latest source includes a one-click OpenRouter OAuth connect action on My AI Providers, a Discord-login continuation intent, secure backend OAuth start, and return-state UI. Manual API key entry remains available as a fallback.
+**Important:** Wispbyte's currently running commit has not been confirmed against this bot release. Do not mark bot deployment, Deepgram TTS, image generation, or the signed-in dashboard as production-accepted until live checks are completed.
 
 ## Website/dashboard feature status
 
