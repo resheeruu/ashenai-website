@@ -4,7 +4,7 @@ This section supersedes older bot deployment hashes and source-only media readin
 
 - Bot source branch: `resheeruu/AshenAI` `main`, current HEAD `dc3359728c07b297fef2c1c34d63c6bfa44f9846`.
 - Bot CI for that exact commit: Python unit tests and TypeScript typecheck/Worker tests passed. [Tests](https://github.com/resheeruu/AshenAI/actions/runs/49947887738).
-- Docker image build/push for that exact commit is still running at the time of this checkpoint: [Docker workflow](https://github.com/resheeruu/AshenAI/actions/runs/49947887744). Do not claim the image is published until this run succeeds.
+- Docker image build/push for that exact commit succeeded. [Docker workflow](https://github.com/resheeruu/AshenAI/actions/runs/49947887744).
 - The bot source includes fixed Deepgram Aura-2 Zeus Great Sage speech at speed `0.90`, personal encrypted media credentials, owner-only encrypted shared image/voice defaults in `/setup`, and per-user caps for shared media credentials. Tests pass; provider generation and audible Discord playback still need live verification.
 - The OpenRouter Worker source now documents and expects a dedicated Worker-only `MASTER_KEY_B64`, separate from the bot's local `MASTER_KEY`. Verify that the live Worker secret inventory matches this before any manual Worker deployment.
 - Website source branch: `resheeruu/ashenai-website` `main`, current HEAD `d54cec9f8852ce248e31049619d970c4b877f8d5`. Website checks and Pages deployment passed for this commit. [Checks](https://github.com/resheeruu/ashenai-website/actions/runs/49944256735) · [Deployment](https://github.com/resheeruu/ashenai-website/actions/runs/49944256795).
