@@ -10,7 +10,7 @@ AshenAI production is hosted on one Wispbyte server. The Discord bot, aiohttp AP
 - Liveness: `https://ashenai.freesrv.com/healthz`
 - Readiness: `https://ashenai.freesrv.com/readyz`
 
-Do not create a separate production website, Pages Function, Worker relay, API proxy, or database. The website repository is pulled as a static asset bundle by AshenAI at startup; the bot repository pins the exact website commit in `core/site_runtime.py`.
+Do not create a separate production website, Pages Function, Worker relay, API proxy, or database. The public website is bundled under `website/` in AshenAI and staged locally at startup; no separate repository or remote website archive is needed.
 
 ## Required Wispbyte configuration
 
@@ -34,13 +34,12 @@ The Discord Developer Portal OAuth redirect must exactly match the callback abov
 
 ## Website release workflow
 
-1. Make and validate website changes in this repository.
-2. Run `python3 scripts/check_site.py` and fix every broken local reference.
-3. Merge the website change to `main`.
-4. Update `WEBSITE_COMMIT` and `SITE_MARKER` in AshenAI's `core/site_runtime.py` to the merged website commit.
-5. Merge the AshenAI pin update to `main`.
-6. Let Wispbyte's configured GitHub deployment install the AshenAI commit. On a free server that is off, deployment waits until the owner starts it in the panel.
-7. Verify the deployed commit and live routes. Do not claim a source change is live until Wispbyte has deployed it.
+1. Make website and backend changes in the same AshenAI branch/pull request where practical.
+2. Run `python3 website/scripts/check_site.py` and fix every broken local reference.
+3. Run the AshenAI Python test suite and required CI checks.
+4. Merge the changes to `main`.
+5. Let Wispbyte's configured GitHub deployment install the AshenAI commit. On a free server that is off, deployment waits until the owner starts it in the panel.
+6. Verify the deployed commit and live routes. Do not claim a source change is live until Wispbyte has deployed it.
 
 ## Live acceptance checklist
 
