@@ -47,6 +47,47 @@ class RefParser(HTMLParser):
                 errors.append(f"{self.source.relative_to(ROOT)}: missing {attr} target: {value}")
 
 
+def validate_public_product_copy() -> None:
+    """Keep public promises aligned with the current Discord billing and route policy."""
+    pages = {
+        name: re.sub(r"\s+", " ", (ROOT / name).read_text(encoding="utf-8")).lower()
+        for name in (
+            "index.html",
+            "privacy.html",
+            "terms.html",
+            "commands.html",
+            "guides/index.html",
+        )
+    }
+    home = pages["index.html"]
+    privacy = pages["privacy.html"]
+    terms = pages["terms.html"]
+    commands = pages["commands.html"]
+    guides = pages["guides/index.html"]
+
+    for stale in (
+        "a small daily starter allowance",
+        "starter messages are limited each day",
+        "a few free messages each day",
+        "starter messages reset at 00:00 utc",
+    ):
+        if stale in home or stale in terms:
+            errors.append(f"public product copy: outdated starter promise remains: {stale}")
+
+    if "permissions=8" in home or "permissions=310043077648" not in home:
+        errors.append("index.html: Discord invite must use the application's least-privilege permission set")
+    if "free mode is the default" not in home or "paid mode" not in home:
+        errors.append("index.html: Free/Paid policy explanation is missing")
+    if "disabled by default" not in privacy or "dashboard inference never uses it" not in privacy:
+        errors.append("privacy.html: shared-route and disabled-starter disclosure is incomplete")
+    if "disabled by default" not in terms or "no daily starter allowance" not in terms:
+        errors.append("terms.html: unavailable starter allowance must not be promised")
+    if "/aimode" not in commands or "free mode" not in commands or "paid mode" not in commands:
+        errors.append("commands.html: /aimode Free/Paid guidance is missing")
+    if "free mode is the default" not in guides or "starter backend is disabled by default" not in guides:
+        errors.append("guides/index.html: provider billing and starter policy is incomplete")
+
+
 def main() -> int:
     global checked
     html_files = sorted(ROOT.rglob("*.html"))
@@ -79,8 +120,10 @@ def main() -> int:
             if not candidate.is_file():
                 errors.append(f"{css_file.relative_to(ROOT)}: missing CSS asset: {value}")
 
+    validate_public_product_copy()
+
     if errors:
-        print(f"FAILED: {len(errors)} broken reference(s) across {len(html_files)} HTML files")
+        print(f"FAILED: {len(errors)} validation issue(s) across {len(html_files)} HTML files")
         for error in errors:
             print(f" - {error}")
         return 1
