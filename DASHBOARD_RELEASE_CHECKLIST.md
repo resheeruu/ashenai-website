@@ -6,7 +6,8 @@ Last reviewed: 18 December 2026.
 - [ ] Production remains on one Wispbyte host.
 - [ ] Bot, aiohttp API, OAuth callback, dashboard API and static site share `https://ashenai.freesrv.com`.
 - [ ] No separate Pages Function, Worker relay, Bifrost service, API proxy or second database is required.
-- [ ] Website commit is pinned in AshenAI `core/site_runtime.py`.
+- [ ] Production website assets are included in `resheeruu/AshenAI/website/` and staged by `core/site_runtime.py`.
+- [ ] This repository's mirror pages match the production-source pages; mirror commits are not treated as deployments.
 - [ ] Existing SQLite data remains on the persistent `/data` volume.
 - [ ] Existing secrets and environment values are preserved.
 
@@ -14,7 +15,7 @@ Last reviewed: 18 December 2026.
 - [ ] Homepage loads.
 - [ ] Commands reference matches implemented bot commands.
 - [ ] Provider guide index and every linked guide load.
-- [ ] Privacy and Terms describe BYOK and shared starter processing accurately.
+- [ ] Privacy and Terms describe personal BYOK, the capped Discord-only OpenRouter fallback, and the disabled optional starter backend accurately.
 - [ ] Dashboard shell loads and signed-out state is clear.
 - [ ] Status page health agrees with `/healthz` and `/readyz`.
 - [ ] `/api/v1` returns API metadata.
@@ -46,12 +47,11 @@ Last reviewed: 18 December 2026.
 - Do not claim a feature is live until its corresponding end-to-end acceptance has passed.
 
 ## Safe release sequence
-1. Run `python3 scripts/check_site.py`.
-2. Merge the website commit.
-3. Pin that commit in AshenAI `core/site_runtime.py` and merge the bot change.
-4. Verify the Wispbyte deploy commit.
-5. If a free server is off, its owner starts it from the Wispbyte panel; do not attempt an automated restart.
-6. Recheck public routes and health endpoints.
-7. Perform authenticated tests only with explicit owner-controlled access and safe data.
+1. Run `python3 website/scripts/check_site.py` from the AshenAI repository root.
+2. Merge the AshenAI website-source change after CI passes; keep this repository's mirror synchronized separately.
+3. Verify the Wispbyte deploy commit.
+4. If a free server is off, its owner starts it from the Wispbyte panel; do not attempt an automated restart.
+5. Recheck public routes and health endpoints.
+6. Perform authenticated tests only with explicit owner-controlled access and safe data.
 
 Never expose secrets, restart the server without approval, or modify the persistent database during a website release.
