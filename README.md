@@ -4,7 +4,7 @@ Public website and dashboard source for [AshenAI](https://github.com/resheeruu/A
 
 ## Production architecture
 
-**Wispbyte is the single production host.** The AshenAI Discord bot and its aiohttp API run together on the same Wispbyte server. At startup, the bot stages this repository's public website bundle and serves the landing page, guides, legal pages, status page, dashboard shell, OAuth routes and dashboard API from the same origin:
+**Wispbyte is the single production host.** The AshenAI Discord bot and its aiohttp API run together on the same Wispbyte server. The live Wispbyte application stages the bundled `website/` directory from the `resheeruu/AshenAI` repository using `core/site_runtime.py`. This repository is a secondary mirror and local-preview/asset archive; commits here do not deploy the production website. Keep public-page changes mirrored here for review, but the release source of truth is `AshenAI/website/`:
 
 - Production site: https://ashenai.freesrv.com/
 - Dashboard: https://ashenai.freesrv.com/dashboard/
@@ -41,13 +41,14 @@ Some pages and metrics remain explicitly read-only or unavailable until their ba
 
 ## Release checks
 
-Before publishing a website-source change:
+When mirroring a website change:
 
-1. Run `python3 scripts/check_site.py`.
-2. Verify the intended website commit is pinned in `core/site_runtime.py` in the AshenAI repository.
-3. Verify Wispbyte deploys the intended AshenAI `main` commit.
-4. Check the public homepage, commands, guides, privacy, terms, dashboard shell, status, `/healthz`, and `/readyz`.
-5. Test authenticated flows only with an owner-controlled Discord session and safe test data.
-6. Never put provider keys, Discord tokens, OAuth secrets, database files, or encryption keys in this repository or browser JavaScript.
+1. Make the production source change in `resheeruu/AshenAI/website/` first.
+2. Keep the corresponding public pages in this repository synchronized; this mirror does not deploy production.
+3. Run `python3 scripts/check_site.py` in both repositories.
+4. Merge the AshenAI source change and verify Wispbyte deploys that exact AshenAI `main` commit.
+5. Check the public homepage, commands, guides, privacy, terms, dashboard shell, status, `/healthz`, and `/readyz` after deployment.
+6. Test authenticated flows only with an owner-controlled Discord session and safe test data.
+7. Never put provider keys, Discord tokens, OAuth secrets, database files, or encryption keys in this repository or browser JavaScript.
 
 Keep the footer disclaimer: “Not affiliated with Discord or any AI provider.”
