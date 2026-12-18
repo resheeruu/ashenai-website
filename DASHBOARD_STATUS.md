@@ -8,7 +8,7 @@ AshenAI uses **one Wispbyte production host**:
 
 1. The Discord bot and aiohttp application run together in the same process/container.
 2. The aiohttp application serves the public website bundle, dashboard pages, API routes, Discord OAuth routes, and health endpoints from one origin.
-3. The website bundle is fetched from this repository at startup. The bot repository pins the exact website commit in `core/site_runtime.py`.
+3. The production website is bundled in `resheeruu/AshenAI/website/` and staged by `core/site_runtime.py`. This repository is a secondary mirror/local-preview archive; it is not fetched at runtime and is not the production deployment source.
 4. SQLite remains on the configured persistent `/data` volume. Generated website files are staged beside the application, not on the read-only data mount.
 5. The built-in AshenAI gateway routes provider requests in-process.
 
@@ -63,13 +63,12 @@ Explicit limitations:
 
 ## Release procedure
 
-1. Update this website repository and run `python3 scripts/check_site.py`.
-2. Merge the website commit to `main`.
-3. Update the pinned `WEBSITE_COMMIT` and `SITE_MARKER` in AshenAI's `core/site_runtime.py`.
-4. Merge the AshenAI source change.
-5. Confirm Wispbyte's GitHub deployment reports the intended AshenAI commit.
-6. If the Wispbyte free server is off, its owner must start it from the panel; deployment may be waiting until startup.
-7. Verify the official website, guides, dashboard, status, health, readiness and API info routes.
-8. Run authenticated acceptance only with the owner's Discord session and safe test data.
+1. Make the production website change in `resheeruu/AshenAI/website/` and run `python3 website/scripts/check_site.py` from the AshenAI repository root.
+2. Keep the matching public pages in this repository synchronized for mirror/local-preview consistency; do not treat a mirror commit as a production deploy.
+3. Merge the AshenAI source change to `main` after CI passes.
+4. Confirm Wispbyte's GitHub deployment reports the intended AshenAI commit.
+5. If the Wispbyte free server is off, its owner must start it from the panel; deployment may be waiting until startup.
+6. Verify the official website, guides, dashboard, status, health, readiness and API info routes.
+7. Run authenticated acceptance only with the owner's Discord session and safe test data.
 
 Do not restart the server as part of a source-only change. Do not move or delete the persistent database. Never put secrets in this document.
