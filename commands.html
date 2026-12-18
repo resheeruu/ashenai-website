@@ -44,13 +44,14 @@
     <article><h3>@AshenAI message</h3><p>Mention the bot to start a chat in a channel where it is allowed to respond.</p></article>
     <article><h3>/setup</h3><p>Choose a provider and model, test your API key, and save it encrypted.</p></article>
     <article><h3>/provider</h3><p>Switch to a provider for which you already have a saved key.</p></article>
-    <article><h3>/model</h3><p>View or change the model used by your selected provider.</p></article>
+    <article><h3>/keys</h3><p>Privately manage up to five encrypted credentials per provider. Promote a primary key, add another key through setup (which becomes primary), or remove a retired key without exposing its secret.</p></article>
+    <article><h3>/model</h3><p>View or change the model used by your selected provider.</p></article>\n    <article><h3>/aimode</h3><p>Choose Free mode (default, no paid-model fallback) or explicitly enable Paid mode for your personal AI requests.</p></article>
     <article><h3>/personality</h3><p>Choose a built-in personality or provide your own custom instructions.</p></article>
     <article><h3>/reset</h3><p>Clear the current channel conversation history for your account.</p></article>
     <article><h3>/profile create · /profile list · /profile use</h3><p>Save and switch between named provider, model, and personality combinations.</p></article>
     <article><h3>/retention</h3><p>Choose how long your chat history is kept, including automatic daily cleanup.</p></article>
     <article><h3>/budget</h3><p>Set or inspect an estimated monthly token budget and its stop threshold.</p></article>
-    <article><h3><span class="command-name">/starter</span> · <span class="command-name">/mode</span></h3><p>Check your daily shared starter allowance and switch between starter mode and your own key.</p></article>
+    <article><h3><span class="command-name">/starter</span> · <span class="command-name">/mode</span></h3><p>Check whether the optional starter backend is available and open provider setup options. The starter backend is disabled by default.</p></article>
   </div></section>
 
   <section><h2>Keys, privacy, and data</h2><div class="grid">
@@ -93,13 +94,13 @@
   </div></section>
 
   <section><h2>Insights, help, and owner tools</h2><div class="grid">
-    <article><h3>/status</h3><p>View bot uptime, request activity, in-flight replies, gateway health, current model, and recent failure hints.</p></article>
+    <article><h3>/status</h3><p>View uptime, request activity, in-flight replies, gateway health, your current model, and recent failure hints. Global Discord route details are visible only to the bot owner.</p></article>
     <article><h3>/usage · /topmodels · /insights</h3><p>Review daily limits, model usage, and your personal activity insights.</p></article>
     <article><h3>/about</h3><p>See information about AshenAI, live bot statistics, and credits.</p></article>
     <article><h3>/help</h3><p>Open the interactive command and feature guide in Discord.</p></article>
     <article><h3>/explain-error · /review · /regex · /sql</h3><p>Get help understanding an error, reviewing code, explaining a regex, or drafting a SQL query.</p></article>
     <article><h3>/ownerstats · /global_status</h3><p>Bot-owner-only health and global service information.</p></article>
-    <article><h3>/set_global_request_limit · /set_global_token_limit · /toggle_free_mode</h3><p>Bot-owner-only controls for shared request limits, token limits, and free-mode availability.</p></article>
+    <article><h3>/set_global_request_limit · /set_global_token_limit · /toggle_free_mode</h3><p>Bot-owner-only controls for persistent daily request and token-budget caps on the Discord shared free route. Shared requests reserve input tokens and cap output to the remaining budget. The operator route is permanently free-only; /toggle_free_mode cannot disable that safety policy. Personal BYOK and dashboard requests are excluded from shared-route caps.</p></article>
   </div></section>
   <p class="notice">This reference is maintained against the bot's current command source. Discord may take a short time to show newly synchronized commands. Some actions are available only in servers or to users with the required permissions.</p>
 </main>

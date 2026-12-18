@@ -6,7 +6,7 @@ Last reviewed: 18 December 2026.
 - [ ] Production remains on one Wispbyte host.
 - [ ] Bot, aiohttp API, OAuth callback, dashboard API and static site share `https://ashenai.freesrv.com`.
 - [ ] No separate Pages Function, Worker relay, Bifrost service, API proxy or second database is required.
-- [ ] Website commit is pinned in AshenAI `core/site_runtime.py`.
+- [ ] Website source is bundled under `website/` and its local content fingerprint refreshes the staged site.
 - [ ] Existing SQLite data remains on the persistent `/data` volume.
 - [ ] Existing secrets and environment values are preserved.
 
@@ -46,9 +46,8 @@ Last reviewed: 18 December 2026.
 - Do not claim a feature is live until its corresponding end-to-end acceptance has passed.
 
 ## Safe release sequence
-1. Run `python3 scripts/check_site.py`.
-2. Merge the website commit.
-3. Pin that commit in AshenAI `core/site_runtime.py` and merge the bot change.
+1. Run `python3 website/scripts/check_site.py`.
+2. Merge the website and backend changes together in AshenAI.
 4. Verify the Wispbyte deploy commit.
 5. If a free server is off, its owner starts it from the Wispbyte panel; do not attempt an automated restart.
 6. Recheck public routes and health endpoints.
